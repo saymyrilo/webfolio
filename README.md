@@ -1,6 +1,6 @@
 # webfolio
 
-Cirilo's portfolio site: data engineering and cybersecurity projects in a Frutiger Aero theme. Built with Vite, React, TypeScript and Tailwind CSS v4, served from GitHub Pages at `https://spideysnp.github.io/webfolio/`.
+Cirilo's portfolio site: data engineering and cybersecurity projects in a Frutiger Aero theme. Built with Vite, React, TypeScript and Tailwind CSS v4, served from GitHub Pages at `https://saymyrilo.github.io/webfolio/`.
 
 Requires Node 22.13 or newer.
 
@@ -40,7 +40,7 @@ Every push to `main` runs `.github/workflows/deploy.yml` on GitHub Actions: it i
 
 One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
-Live site: https://spideysnp.github.io/webfolio/
+Live site: https://saymyrilo.github.io/webfolio/
 
 To run the same check locally:
 

@@ -29,7 +29,7 @@ it('has the three link bars with their handles', () => {
   expect(email).toHaveAttribute('href', 'mailto:cperez60@uh.edu');
   expect(email).toHaveAttribute('data-cursor', 'email');
   for (const [name, href, cursor] of [
-    ['GitHub @spideysnp', site.github, 'github'],
+    ['GitHub @saymyrilo', site.github, 'github'],
     ['LinkedIn /in/ciriloperez', site.linkedin, 'linkedin'],
   ]) {
     const a = screen.getByRole('link', { name });

@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
-// The site is served from https://spideysnp.github.io/webfolio/.
+// The site is served from https://saymyrilo.github.io/webfolio/.
 const BASE = '/webfolio/';
 
 // https://vite.dev/config/
