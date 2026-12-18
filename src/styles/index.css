@@ -2436,3 +2436,171 @@ html.cur-off .cur-tag {
     }
   }
 }
+
+/* Say hi (v44 #talk): a 250vh section; a sticky sky (below the aurora ribbons, which hold still here) and a sticky stage
+   (above them) with the bubble words on a canvas, the hello line and the Contact me bubble. */
+@layer components {
+  .talk-section {
+    height: 250vh;
+  }
+  .talk-sky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    z-index: 0;
+    overflow: hidden;
+  }
+  /* the gradient, held still against the window by SayHi.tsx as the section scrolls in and out */
+  .talk-sky-in {
+    height: 100%;
+    background: linear-gradient(180deg, #cbeaff, var(--color-sky2) 40%, var(--color-sky1));
+    will-change: transform;
+  }
+  .talk-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .talk-cv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* the hello line: each letter rises and fades in after the one before as --p goes 0 → 1 (set from the scroll) */
+  .talk-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9vh;
+    z-index: 2;
+    margin: 0;
+    padding: 0 6vw;
+    text-align: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 4px rgba(0, 60, 120, 0.5);
+    --p: 0;
+  }
+  .talk-line .word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .talk-line .ch {
+    display: inline-block;
+    --k: clamp(0, calc((var(--p) * (var(--n) + 6) - var(--i)) / 6), 1);
+    opacity: var(--k);
+    transform: translateY(calc((1 - var(--k)) * 0.5em));
+  }
+  html.calm .talk-line .ch {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Contact me: a clear soap-bubble pill with a rainbow rim (v44 .bubbly) */
+  .talk-cta {
+    position: absolute;
+    left: 50%;
+    bottom: calc(9vh + 44px);
+    z-index: 3;
+    transform: translateX(-50%);
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgba(0, 50, 110, 0.45);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.16));
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 6px 18px rgba(0, 40, 80, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -6px 12px rgba(255, 255, 255, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(5px) saturate(1.5);
+    transition: box-shadow 0.2s;
+  }
+  .talk-cta::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    opacity: 0.55;
+    background: conic-gradient(from 90deg, rgba(255, 120, 200, 0.8), rgba(255, 230, 120, 0.8), rgba(120, 255, 200, 0.8), rgba(120, 190, 255, 0.8), rgba(200, 140, 255, 0.8), rgba(255, 120, 200, 0.8));
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .talk-cta::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 2px;
+    height: 42%;
+    border-radius: 999px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  }
+  .talk-cta:hover,
+  .talk-cta:focus-visible {
+    box-shadow:
+      0 0 14px rgba(255, 255, 255, 0.7),
+      0 6px 18px rgba(0, 40, 80, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .talk-cta:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .talk-cta.popping {
+    animation: ctaPop 0.16s ease-out forwards;
+  }
+  @keyframes ctaPop {
+    to {
+      transform: translateX(-50%) scale(1.18);
+      opacity: 0;
+    }
+  }
+
+  /* a popped bubble's mist ring and droplets (popBubble.ts) */
+  .fmist {
+    position: fixed;
+    z-index: 97;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: mistOut 0.35s ease-out forwards;
+  }
+  @keyframes mistOut {
+    to {
+      transform: translate(-50%, -50%) scale(1.6);
+      opacity: 0;
+    }
+  }
+  .fdrop {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 97;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #fff, rgba(190, 235, 255, 0.8));
+  }
+}
+/* Firefox re-blurs a backdrop-filter whenever anything behind it moves (the words float every frame): frosted instead */
+@supports (-moz-appearance: none) {
+  .talk-cta {
+    backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.3));
+  }
+}

@@ -204,8 +204,9 @@ The site was built in stages, each with a written plan and its own branch.
 | 6. Contact | [`2026-10-30-contact.md`](docs/superpowers/plans/2026-10-30-contact.md) | `src/contact/`, `src/pages/Contact.tsx` |
 | 7. About | [`2026-12-17-about.md`](docs/superpowers/plans/2026-12-17-about.md) | `src/home/about/`, `src/content/about.ts` |
 | 8. Pipeline | [`2026-12-17-pipeline.md`](docs/superpowers/plans/2026-12-17-pipeline.md) | `src/home/pipeline/`, `src/content/pipeline.ts` |
+| 9. Say hi | [`2026-12-17-say-hi.md`](docs/superpowers/plans/2026-12-17-say-hi.md) | `src/home/sayhi/`, `src/content/sayHi.ts` |
 
-Still to come: Say hi, Projects, and an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
+Still to come: Projects, and an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
 
 ## Development Conventions
 

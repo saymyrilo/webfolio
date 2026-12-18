@@ -76,6 +76,16 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 - The button mapping is my reading of the picture (Stop goes back to Ingest; Previous steps back a stage); say if you want it
   different.
 
+### Plan 9: Say hi (built from the v44 mockup, branch `build/say-hi`)
+- As the last section scrolls in, about 1,800 glossy bubbles (500 on a phone) fly in on curved paths and gather into
+  "Say hi.", then float gently. The cursor parts them with a soft round gap that springs back.
+- Once the words have formed, a little Aero fish swims across with the scroll (it turns round if you scroll back), parting
+  the words too and leaving a fading trail and a wake of tiny bubbles.
+- Under the words: the hello line rises in letter by letter (**placeholder:** "your hello line goes here"), and the
+  "Contact me →" soap bubble pops with a sound and droplets before the page flood takes you to Contact.
+- Left out as you asked: the "syncing / rows / lag" readout and the "move the cursor through it" hint.
+- Calm mode: the words are there at once and still, no fish; the cursor still parts them, without the bounce.
+
 ### Cleanup
 - Removed two project images nothing used (`futuristic_spaceship_command_center`, `nokia_morph_green_concept`).
 
@@ -100,7 +110,7 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 ### Next plans (from the owner's 2026-10-23 list)
 1. ~~**About:** ML/AI graphic with step anchors~~ Built (Plan 7 above).
 2. ~~**Pipeline:** the WMP-style play bar with five buttons~~ Built (Plan 8 above).
-3. **Say hi:** port from the mockup, without the "synced…" readout and the "move cursor" hint.
+3. ~~**Say hi:** port from the mockup, without the "synced…" readout and the "move cursor" hint~~ Built (Plan 9 above).
 4. **Projects** (grid agreed 2026-10-30, project view still to discuss; mockup
    `.superpowers/brainstorm/29142-1793394522/content/projects-grid-v2.html`):
    - background: looping video of a real aquarium, like a live feed (free stock clip for now, your own video later);
