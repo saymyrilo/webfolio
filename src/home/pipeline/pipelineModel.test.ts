@@ -1,11 +1,10 @@
 import { pipelineStages } from '../../content/pipeline';
-import { ease } from '../../engine/math';
+import { ease, hashRnd } from '../../engine/math';
 import {
   LAST_STAGE,
   RAIL_PAD,
   dropAt,
   fillW,
-  hashRnd,
   knobX,
   layoutDrops,
   nextStage,

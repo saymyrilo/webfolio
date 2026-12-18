@@ -2,7 +2,7 @@
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
 Last updated **2026-12-17**: Plans 1–8 (through Pipeline), the real title fonts and the new contact details are merged
-into `main` and live; Plan 9 (Say hi) is in progress on `build/say-hi`.
+into `main` and live; Plan 9 (Say hi) is built on `build/say-hi`, waiting for the owner's go to merge.
 
 **Current goal (owner, 2026-12-17): build everything first, to see how the whole site looks together.** Every section gets
 built from the v44 mockup now; placeholder copy (About's cards, project text, the soundtrack) and finer details are refined
@@ -36,7 +36,7 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
   `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
   the `#` to force the WebGL-off title path, as in the owner's Firefox).
   **Fix later:** in the owner's Firefox (WebGL off) the bubbles still glitch and the HUD pauses ~2 s after loading; see
-  "Known issues (fix later)" below. Next: Say hi, Projects (order and details in `CHANGES.md`).
+  "Known issues (fix later)" below. Next: Projects (details in `CHANGES.md`).
 
 ## Owner's details (already in the mockup)
 - Name **Cirilo** (hero shows `CIRILO`). Subtitle: `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`.
@@ -150,14 +150,14 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
 
 ## Next / open
 - Remaining plans, in order:
-  - **Say hi:** port without the readout or hint.
+  - ~~**Say hi:** port without the readout or hint.~~ Built: "Plan 9 (Say hi)" below.
   - **Projects:** grid agreed with the owner on 2026-10-30 (see `CHANGES.md` item 4: aquarium video behind, 3 × 4 tiles
     wrapping sideways only, soft screen dots on tile pictures, v44 wall motion sideways); the project view's contents are
     still to discuss. Mockup v2: `.superpowers/brainstorm/29142-1793394522/content/projects-grid-v2.html`.
 
   Then: HUD interaction plus the v3 data source (owner, 2026-12-17: later; "v3" was never defined, the HUD shows sample
   data from `src/content/hud.ts`). Firefox recording also later.
-- The mockup (`scripts/preview.sh`, v44) is still the source for Say hi and Projects; keep it.
+- The mockup (`scripts/preview.sh`, v44) is still the source for Projects; keep it.
 - Leftovers outside git that can be deleted by hand (commands in `CHANGES.md`):
   - old mockup sessions;
   - rounds v9–v43;
@@ -329,7 +329,32 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
 - **Narrow (< 820 px):** text on top (88 px under the top bar), the picture, then the bar with its buttons above the rail;
   fixed-size parts of the picture scale with `pictureScale` (≥ 0.5). Checked at 375, 320 and 768 wide.
 
+## Plan 9 (Say hi) — decisions and carry-forwards
+- **Where:** `src/home/sayhi/` (`SayHi.tsx`, `sayHiModel.ts`, `drawSayHi.ts`), copy in `src/content/sayHi.ts` (the hello
+  line is a placeholder), the pop in `src/shell/popBubble.ts` (reusable for any bubbly button), plan
+  `docs/superpowers/plans/2026-12-17-say-hi.md`. Section `#talk`, 250vh: a sticky sky (z 0, below the ribbons, which already
+  hold still here) and a sticky stage (z 2). No readout, no "move the cursor" hint (owner).
+- **Timeline** T = (scroll + window − top) / height: bubbles gather over T 0–0.42 (each waits up to 0.35 of it); the fish's
+  goal crosses over T 0.44–0.98 and it glides after it (0.032 a frame), so scrolling back turns it round.
+- **Words** are sampled from Fredoka 500 on an offscreen canvas (min(W / 3.6, H / 2) px, at 44% height), every 8 px on wide
+  screens and down to 4 px on phones (`sampleStep`) so the small phone words stay full; bubbles shrink with the grid.
+  Seeded (`hashRnd`, now in `engine/math.ts`), so a rebuild on resize or once the font loads looks the same.
+- **Parting** is v44's `partOffset` on capsules: the cursor (r 50 × vscale) and the fish's whole body (r 32 × its size, the
+  same push); each formed bubble springs toward its push (0.05 / 0.89). Calm: straight there, no bounce.
+- **Sky:** v44 used a window-fixed background, so its colour meets Pipeline's without a seam. A fixed background repaints on
+  every scroll, so the sticky sky's gradient layer is moved by its own offset in the window instead (a transform).
+- **Contact me** is a real link to `#/contact` (new tab works); a plain click pops it (`popBubble`: pop sound, mist ring, 22
+  droplets on the frame loop; calm: sound only) and navigates 150 ms later (calm: at once) through the usual page flood.
+- **Cost:** 1,100–1,800 bubbles; ~1–1.7 ms per frame at desktop sizes, < 1 ms on tablet and phone. Draws every frame while
+  in view (calm: only when the pointer, the size or calm changes).
+- **Screen readers:** sr-only h2 "Say hi" (`talk-title`) and the hello line; the canvas and the visible line are hidden.
+  Checked at 1211 × 908, 1024 × 768, 768 × 1024 and 375 × 812.
+
 ## Gotchas found along the way
+- Testing in the browser: a console `import('/webfolio/src/…')` can load a *second copy* of a module when the app's copy
+  carries a `?t=` from hot reload (check `performance.getEntriesByType('resource')`). A second `scroll.ts` then fights the
+  real one. Drive the page through the DOM, or reload first. And the Home nudge (240 ms after scrolling stops between
+  sections) moves a test's `scrollTo`; turn calm on (M) to hold a position.
 - SVG ids `gooA`/`gooB` belong to the player-button filters; the close-bubble split uses `blobA`/`blobB` + `blobGoo`.
 - `.cta` and `.wall-hint` are centred with `translateX(-50%)`; their pop animation (`ctaPop`) keeps that transform.
 - `sm.cols` (smoke grid) is a number; letter spans for the name fade-in are `sm.spans`.

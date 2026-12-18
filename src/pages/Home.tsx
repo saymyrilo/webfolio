@@ -3,6 +3,7 @@ import { layout } from '../engine/layout';
 import About from '../home/about/About';
 import Hero from '../home/hero/Hero';
 import Pipeline from '../home/pipeline/Pipeline';
+import SayHi from '../home/sayhi/SayHi';
 
 /** The HUD is its own chunk: fetched when the browser is idle after the first paint, mounted when near. */
 const loadHud = () => import('../home/hud/Hud');
@@ -23,17 +24,6 @@ function Section({ id, bare, className = '', style, children }: { id: string; ba
     <section ref={ref} id={id} aria-labelledby={`${id}-title`} className={`relative ${bare ? '' : 'flex min-h-screen flex-col items-center justify-center px-6 text-center'} ${className}`} style={style}>
       {children}
     </section>
-  );
-}
-
-function Placeholder({ id, title }: { id: string; title: string }) {
-  return (
-    <Section id={id} className="bg-gradient-to-b from-sky3 to-white">
-      <h2 id={`${id}-title`} className="font-display text-4xl font-semibold text-ink">
-        {title}
-      </h2>
-      <p className="mt-3 text-ink/70">Coming in a later plan.</p>
-    </Section>
   );
 }
 
@@ -119,7 +109,9 @@ export default function Home() {
       <Section id="pipeline" bare className="pipeline-section">
         <Pipeline />
       </Section>
-      <Placeholder id="talk" title="Say hi" />
+      <Section id="talk" bare className="talk-section">
+        <SayHi />
+      </Section>
     </main>
   );
 }

@@ -4,7 +4,7 @@
  * Progress p runs 0..1 through the pin; stage i sits at p = i / 3.
  */
 import { pipelineStages } from '../../content/pipeline';
-import { clamp, ease } from '../../engine/math';
+import { clamp, ease, hashRnd } from '../../engine/math';
 
 export const LAST_STAGE = pipelineStages.length - 1;
 
@@ -44,15 +44,6 @@ export function springStep(s: Spring, goal: number): Spring {
 }
 
 // ---------------------------------------------------------------- bubbles
-
-/** A seeded random stream (v44's hashRnd): the same picture on every load and resize. */
-export function hashRnd(a: number, b: number): () => number {
-  let h = (Math.floor(a * 977) * 73856093) ^ (Math.floor(b * 977) * 19349663);
-  return () => {
-    h = (Math.imul(h, 1103515245) + 12345) | 0;
-    return ((h >>> 8) & 0xffff) / 65536;
-  };
-}
 
 /** Bubble colours as "r,g,b", one per lane. */
 export const DROP_COLORS = ['120,200,255', '150,240,120', '255,200,110', '255,140,200'] as const;

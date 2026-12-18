@@ -19,3 +19,12 @@ export const smooth = (a: number, b: number, x: number): number => {
 
 /** How big a window is next to a 1440 x 900 laptop, clamped to 0.4–1.3; cursor gaps and bubbles scale with it. */
 export const vscale = (vw: number, vh: number): number => clamp(Math.min(vw / 1440, vh / 900), 0.4, 1.3);
+
+/** A seeded random stream (v44's hashRnd): the same two seeds give the same numbers in 0..1, so a picture rebuilt on resize doesn't jump. */
+export function hashRnd(a: number, b: number): () => number {
+  let h = (Math.floor(a * 977) * 73856093) ^ (Math.floor(b * 977) * 19349663);
+  return () => {
+    h = (Math.imul(h, 1103515245) + 12345) | 0;
+    return ((h >>> 8) & 0xffff) / 65536;
+  };
+}
