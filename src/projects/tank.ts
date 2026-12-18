@@ -4,6 +4,7 @@
  * depth; then each frame: two layers of caustic light, light rays from the surface, swaying plants, the v2 fish, an air
  * stone's bubble column, and the lamp glass's darker corners. With a video behind, only the rays and the glass are drawn.
  */
+import { sprite } from '../engine/canvas';
 import { hashRnd } from '../engine/math';
 import { mod } from './wallModel';
 
@@ -25,7 +26,7 @@ export type Tank = {
   W: number;
   H: number;
   back: HTMLCanvasElement | null;
-  rays: CanvasGradient;
+  ray: HTMLCanvasElement;
   glass: CanvasGradient;
   fish: Fish[];
   bubbles: Bub[];
@@ -61,6 +62,21 @@ function caustic(): HTMLCanvasElement | null {
   causticTile = c;
   return c;
 }
+
+/** One light ray: soft at both sides, fading with depth; stretched and slanted when drawn. */
+const raySprite = (): HTMLCanvasElement =>
+  sprite('tank-ray', 128, (g, S) => {
+    const across = g.createLinearGradient(0, 0, S, 0);
+    for (const [at, a] of [[0, 0], [0.25, 0.06], [0.5, 0.2], [0.75, 0.06], [1, 0]]) across.addColorStop(at, `rgba(205,242,255,${a})`);
+    g.fillStyle = across;
+    g.fillRect(0, 0, S, S);
+    const down = g.createLinearGradient(0, 0, 0, S);
+    down.addColorStop(0, 'rgba(0,0,0,0)');
+    down.addColorStop(1, '#000');
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = down;
+    g.fillRect(0, 0, S, S);
+  });
 
 // ---------------------------------------------------------------- building
 
@@ -102,8 +118,8 @@ export function makeTank(g: G, W: number, H: number, dpr: number): Tank {
     }
     // the sand, under a little water haze
     const sand = b.createLinearGradient(0, H * 0.86, 0, H);
-    sand.addColorStop(0, '#d9cfa4');
-    sand.addColorStop(1, '#b49f6c');
+    sand.addColorStop(0, '#f0dca0');
+    sand.addColorStop(1, '#cfa95f');
     b.fillStyle = sand;
     b.beginPath();
     b.moveTo(0, H);
@@ -111,15 +127,13 @@ export function makeTank(g: G, W: number, H: number, dpr: number): Tank {
     b.lineTo(W, H);
     b.fill();
     const haze = b.createLinearGradient(0, H * 0.86, 0, H);
-    haze.addColorStop(0, 'rgba(20,110,200,.45)');
-    haze.addColorStop(1, 'rgba(10,60,130,.3)');
+    haze.addColorStop(0, 'rgba(30,140,200,.3)');
+    haze.addColorStop(1, 'rgba(10,70,140,.12)');
     b.fillStyle = haze;
     b.fill();
   } else back = null;
 
-  const rays = g.createLinearGradient(0, 0, 0, H);
-  rays.addColorStop(0, 'rgba(200,240,255,.16)');
-  rays.addColorStop(1, 'rgba(200,240,255,0)');
+  const ray = raySprite();
   const glass = g.createRadialGradient(W / 2, H * 0.35, H * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
   glass.addColorStop(0, 'rgba(0,0,0,0)');
   glass.addColorStop(1, 'rgba(0,25,70,.38)');
@@ -141,7 +155,7 @@ export function makeTank(g: G, W: number, H: number, dpr: number): Tank {
     ph: rnd() * TAU,
     col: rnd() < 0.5 ? '#3fae4a' : '#2b8f5a',
   }));
-  return { W, H, back, rays, glass, fish, bubbles, plants, sandY };
+  return { W, H, back, ray, glass, fish, bubbles, plants, sandY };
 }
 
 // ---------------------------------------------------------------- drawing
@@ -237,15 +251,14 @@ export function drawTank(g: G, k: Tank, t: number, ox: number, steps: number, vi
   // light rays from the top
   g.save();
   g.globalCompositeOperation = 'lighter';
-  g.fillStyle = k.rays;
-  for (let n = 0; n < 4; n++) {
-    const x0 = W * (0.15 + n * 0.25) + Math.sin(t / 4000 + n) * 30;
-    g.beginPath();
-    g.moveTo(x0 - 30, 0);
-    g.lineTo(x0 + 30, 0);
-    g.lineTo(x0 + 140, H);
-    g.lineTo(x0 - 20, H);
-    g.fill();
+  for (let n = 0; n < 5; n++) {
+    const x0 = W * (0.06 + n * 0.21) + Math.sin(t / 4000 + n * 1.7) * 30;
+    const w = 110 + 70 * Math.sin(n * 2.4);
+    g.save();
+    g.globalAlpha = 0.75 + 0.25 * Math.sin(t / 2600 + n * 2);
+    g.transform(1, 0, 0.16, 1, x0 - w / 2, 0); // slanting down to the right
+    g.drawImage(k.ray, 0, 0, w, H);
+    g.restore();
   }
   g.restore();
   if (!video) {
@@ -266,7 +279,7 @@ export function drawTank(g: G, k: Tank, t: number, ox: number, steps: number, vi
       }
     }
     // the fish, far ones first
-    const size0 = 34 * (Math.min(W, H * 1.6) / 1100);
+    const size0 = 34 * Math.max(0.65, Math.min(W, H * 1.6) / 1100);
     for (const f of k.fish) {
       f.x += f.v * steps;
       if (f.x > 1.1) f.x = -0.1;

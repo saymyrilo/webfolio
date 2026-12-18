@@ -207,3 +207,26 @@ it('unmounting mid-flood hides the overlay, clears covered, and updates nothing 
   expect(getShell().covered).toBe(false);
   expect(err).not.toHaveBeenCalled();
 });
+
+it('an address typed by hand changes the page too (they all carry the same "default" key)', () => {
+  render(
+    <MemoryRouter
+      initialEntries={[
+        { pathname: '/projects/game-stats-api', key: 'default' },
+        { pathname: '/projects', key: 'default' },
+        { pathname: '/contact', key: 'default' },
+      ]}
+      initialIndex={0}
+    >
+      <Grab />
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+  go(1);
+  expect(onProjects()).toBe(true);
+  go(1);
+  expect(canvas()?.style.display).toBe('block');
+  frame(1000);
+  frame(1403);
+  expect(onContact()).toBe(true);
+});

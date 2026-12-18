@@ -28,6 +28,10 @@ const topPage = (pathname: string): string => {
   return '/';
 };
 
+/** The key alone isn't enough: every address typed by hand (or opened from a plain link) has the key "default". */
+const samePlace = (a: Location, b: Location): boolean =>
+  a.key === b.key && a.pathname === b.pathname && a.search === b.search && a.hash === b.hash;
+
 type Run = {
   bubs: Bubble[];
   W: number;
@@ -48,7 +52,7 @@ function createFlood(initial: Location, show: (to: Location) => void) {
   let run: Run | null = null;
 
   const swap = (to: Location) => {
-    if (to.key === shown.key) return;
+    if (samePlace(to, shown)) return;
     // A new page starts at the top, not at the previous page's scroll position.
     if (to.pathname !== shown.pathname) {
       cancelGlide();
@@ -128,7 +132,7 @@ function createFlood(initial: Location, show: (to: Location) => void) {
   return {
     onLocation(to: Location, skip: boolean) {
       latest = to;
-      if (to.key === shown.key) return;
+      if (samePlace(to, shown)) return;
       if (isCalm() || skip || topPage(to.pathname) === topPage(shown.pathname)) {
         // Any running flood carries on and finds this page already showing when it swaps.
         swap(to);

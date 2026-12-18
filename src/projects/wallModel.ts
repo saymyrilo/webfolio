@@ -9,6 +9,9 @@ export const ROWS = 3;
 /** 12 projects = 4 columns of 3, repeating sideways forever. */
 export const PROJECT_COLS = 4;
 
+/** Kept clear under the last row, so the hint bubble doesn't cover its title cards. */
+const HINT_ROOM = 40;
+
 export type WallGeo = {
   W: number;
   H: number;
@@ -28,7 +31,7 @@ export type WallGeo = {
 export function wallGeometry(W: number, H: number): WallGeo {
   const top0 = Math.max(H * 0.08, 70);
   const CW = W / clamp(W / 400, 1.4, 3);
-  const CH = (H - top0) / ROWS;
+  const CH = (H - top0 - HINT_ROOM) / ROWS;
   const TW = Math.round(CW * 0.72);
   const TH = Math.round(Math.min(CH * 0.8, TW * 0.68));
   const cols = Math.ceil(W / CW) + 2;
@@ -93,12 +96,24 @@ export const leanGoal = (mx: number, my: number, cx: number, cy: number): { gx: 
   gy: clamp((my - cy) * 0.06, -12, 12),
 });
 
+/** The offset at which world column `c` is in the middle of the window, and back (fractional). */
+const offsetOf = (c: number, g: WallGeo): number => g.W / 2 - g.CW / 2 - c * g.CW;
+const columnOf = (ox: number, g: WallGeo): number => (g.W / 2 - g.CW / 2 - ox) / g.CW;
+
+/** Where the wall opens: whole columns, the first project's column leftmost (or in the middle on a phone). */
+export const homeOffset = (g: WallGeo): number => offsetOf(Math.round((g.W / g.CW - 1) / 2), g);
+
+/** An arrow key: the next column over, centred (`dir` 1 moves the view right). */
+export const stepOffset = (from: number, dir: 1 | -1, g: WallGeo): number => offsetOf(Math.round(columnOf(from, g)) + dir, g);
+
+/** After a resize the same column stays in the middle. */
+export const resizeOffset = (ox: number, was: WallGeo, g: WallGeo): number => offsetOf(columnOf(ox, was), g);
+
 /** The offset that brings the nearest column showing project `idx` to the middle of the window. */
 export function centreOffset(idx: number, ox: number, g: WallGeo): number {
   const want = Math.floor(idx / ROWS);
-  const mid = (g.W / 2 - g.CW / 2 - ox) / g.CW; // the cell now in the middle (fractional)
-  const c = Math.round(mid) + ((((want - Math.round(mid)) % PROJECT_COLS) + PROJECT_COLS + 1) % PROJECT_COLS) - 1;
-  return g.W / 2 - g.CW / 2 - c * g.CW;
+  const now = Math.round(columnOf(ox, g));
+  return offsetOf(now + mod(want - now + 1, PROJECT_COLS) - 1, g);
 }
 
 /** Ease toward a goal (a key press, a focused project) and land on it exactly. */

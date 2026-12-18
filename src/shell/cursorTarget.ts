@@ -11,6 +11,9 @@ export const BUBBLY = '.rb, nav a, [data-bubbly]';
 export const boxable = (el: Element | null): el is HTMLElement =>
   el instanceof HTMLElement && el.matches(BOXABLE) && !el.matches(BUBBLY);
 
+/** Still on the page and usable: an item under an open project view (inert) can't hold the cursor or take its clicks. */
+export const alive = (el: Element): boolean => el.isConnected && !el.closest('[inert]');
+
 /** 8 directions at radius 11 and 18: how far the cursor reaches out to lock on. */
 export const NEAR: readonly (readonly [number, number])[] = [0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => {
   const a = (i / 8) * 6.283;
@@ -62,7 +65,7 @@ export function pickTarget(
   const owned = !!under?.closest?.(POINTER_OWNERS);
   const root = owned ? (under?.closest(OWN_GROUND) ?? null) : null;
   const reachable = (el: HTMLElement) => !owned || (root !== null && el.closest(OWN_GROUND) === root);
-  if (boxable(current) && current.isConnected && reachable(current)) {
+  if (boxable(current) && alive(current) && reachable(current)) {
     const r = rectOf(current);
     if (x > r.left - HOLD && x < r.right + HOLD && y > r.top - HOLD && y < r.bottom + HOLD) return current;
   }

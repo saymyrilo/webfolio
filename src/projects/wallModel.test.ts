@@ -5,13 +5,16 @@ import {
   centreOffset,
   glideStep,
   goalStep,
+  homeOffset,
   leanGoal,
   projectAt,
+  resizeOffset,
   shrinkStep,
   slotX,
   spotGoal,
   spotStep,
   steerTarget,
+  stepOffset,
   tileCentre,
   wallGeometry,
 } from './wallModel';
@@ -20,9 +23,9 @@ it('wallGeometry: three columns in view on a laptop, fewer on narrow screens, al
   const g = wallGeometry(1440, 900);
   expect(g.CW).toBe(480);
   expect(g.top0).toBe(72);
-  expect(g.CH).toBe(276);
+  expect(g.top0 + 3 * g.CH).toBe(860); // and room under the last row for the hint
   expect(g.TW).toBe(346);
-  expect(g.TH).toBe(221); // 0.8 of the cell's height (0.68 of the width would be taller)
+  expect(g.TH).toBe(210); // 0.8 of the cell's height (0.68 of the width would be taller)
   expect(g.cols).toBe(5);
   const phone = wallGeometry(375, 812);
   expect(phone.W / phone.CW).toBeCloseTo(1.4); // one tile and a bit of each neighbour
@@ -125,4 +128,26 @@ it('spotStep: the vignette gathers onto a rested tile over about a second, and s
   expect(vs.a).toBeLessThan(0.82); // the strength takes its time
   for (let i = 0; i < 100; i++) spotStep(vs, tile);
   expect(vs.a).toBeCloseTo(0.82, 2);
+});
+
+it('homeOffset: the wall opens on whole columns, starting with the first project', () => {
+  const g = wallGeometry(1440, 900);
+  expect(homeOffset(g)).toBeCloseTo(0); // three whole columns: cells 0, 1, 2
+  const phone = wallGeometry(375, 812);
+  expect(homeOffset(phone) + phone.CW / 2).toBeCloseTo(375 / 2); // the first column in the middle
+});
+
+it('stepOffset: an arrow key moves on to the next centred column, also from a drifted place', () => {
+  const g = wallGeometry(1440, 900);
+  expect(stepOffset(0, 1, g)).toBeCloseTo(-g.CW); // →: the view moves right
+  expect(stepOffset(0, -1, g)).toBeCloseTo(g.CW);
+  expect(stepOffset(30, 1, g)).toBeCloseTo(-g.CW);
+});
+
+it('resizeOffset: the column in the middle stays in the middle', () => {
+  const a = wallGeometry(1440, 900);
+  const b = wallGeometry(768, 1024);
+  const ox = centreOffset(5, 300, a);
+  const to = resizeOffset(ox, a, b);
+  expect((b.W / 2 - b.CW / 2 - to) / b.CW).toBeCloseTo((a.W / 2 - a.CW / 2 - ox) / a.CW);
 });

@@ -2502,7 +2502,6 @@ html.cur-off .cur-tag {
     transform: none;
   }
 
-  /* Contact me: a clear soap-bubble pill with a rainbow rim (v44 .bubbly) */
   .talk-cta {
     position: absolute;
     left: 50%;
@@ -2510,6 +2509,11 @@ html.cur-off .cur-tag {
     z-index: 3;
     transform: translateX(-50%);
     padding: 12px 26px;
+  }
+  /* clear soap-bubble buttons with a rainbow rim (v44 .bubbly): Contact me, the Projects hint, a project's close bubble */
+  .talk-cta,
+  .pj-hint,
+  .pv-close {
     border-radius: 999px;
     font-weight: 700;
     color: #fff;
@@ -2525,7 +2529,9 @@ html.cur-off .cur-tag {
     backdrop-filter: blur(5px) saturate(1.5);
     transition: box-shadow 0.2s;
   }
-  .talk-cta::before {
+  .talk-cta::before,
+  .pj-hint::before,
+  .pv-close::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -2538,7 +2544,9 @@ html.cur-off .cur-tag {
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
   }
-  .talk-cta::after {
+  .talk-cta::after,
+  .pj-hint::after,
+  .pv-close::after {
     content: "";
     position: absolute;
     left: 8%;
@@ -2550,18 +2558,25 @@ html.cur-off .cur-tag {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
   }
   .talk-cta:hover,
-  .talk-cta:focus-visible {
+  .pj-hint:hover,
+  .pv-close:hover,
+  .talk-cta:focus-visible,
+  .pj-hint:focus-visible,
+  .pv-close:focus-visible {
     box-shadow:
       0 0 14px rgba(255, 255, 255, 0.7),
       0 6px 18px rgba(0, 40, 80, 0.14),
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 0 0 1px rgba(255, 255, 255, 0.25);
   }
-  .talk-cta:focus-visible {
+  .talk-cta:focus-visible,
+  .pj-hint:focus-visible,
+  .pv-close:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 3px;
   }
-  .talk-cta.popping {
+  .talk-cta.popping,
+  .pj-hint.popping {
     animation: ctaPop 0.16s ease-out forwards;
   }
   @keyframes ctaPop {
@@ -2599,8 +2614,474 @@ html.cur-off .cur-tag {
 }
 /* Firefox re-blurs a backdrop-filter whenever anything behind it moves (the words float every frame): frosted instead */
 @supports (-moz-appearance: none) {
-  .talk-cta {
+  .talk-cta,
+  .pj-hint,
+  .pv-close {
     backdrop-filter: none;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.3));
+  }
+}
+
+/* Projects: the aquarium (below the ribbons), the wall of tiles (above them), and the project view over both. */
+@layer components {
+  .pj-tank {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, #62d2ff, #1d86d6 30%, #0c519e 72%, #083a76);
+  }
+  .pj-tank video,
+  .pj-tank canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pj {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .pj-vig {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .pj-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 5;
+    transform: translateX(-50%);
+    padding: 7px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    background-color: rgba(14, 90, 160, 0.55); /* readable over the pale spotlight too */
+  }
+
+  /* a tile: the picture under screen dots, a bright gloss cap, a white rim with aqua pooling at the bottom, a title card.
+     --gl fades the glass while the tile flies to or from the project view. */
+  .tile {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: #cdeaff center / cover;
+    box-shadow: 0 10px 24px rgba(0, 30, 80, 0.35);
+    will-change: transform;
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 42%, rgba(5, 25, 60, 0.22) 70%) 0 0 / 3px 3px;
+  }
+  .tile::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 3px;
+    right: 3px;
+    top: 3px;
+    height: 48%;
+    pointer-events: none;
+    border-radius: 15px 15px 50% 50% / 15px 15px 26% 26%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.22) 55%, rgba(255, 255, 255, 0.03));
+  }
+  .tile::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse 60% 30% at 50% 100%, rgba(150, 230, 255, 0.38), rgba(150, 230, 255, 0) 70%);
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.65),
+      inset 0 0 26px rgba(255, 255, 255, 0.28),
+      inset 0 -10px 22px rgba(90, 190, 255, 0.25);
+  }
+  .tile .lbl {
+    position: absolute;
+    z-index: 3;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    border: 1px solid #fff;
+    color: #08406b;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.25;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(205, 238, 255, 0.86));
+    box-shadow:
+      0 3px 10px rgba(0, 50, 110, 0.25),
+      inset 0 -4px 8px rgba(120, 200, 255, 0.3);
+  }
+  .tile .lbl span,
+  .tile .lbl em {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tile .lbl em {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 11px;
+    opacity: 0.8;
+  }
+  .tile.hot,
+  .tile.ring {
+    z-index: 4;
+  }
+  .tile.ring {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+  .tile.fly {
+    position: fixed;
+    z-index: 45;
+    pointer-events: none;
+    will-change: auto;
+  }
+  .tile.fly::before,
+  .tile.fly::after,
+  .tile.fly .lbl {
+    opacity: var(--gl, 0);
+  }
+  .tile.fly .lbl {
+    max-width: 420px;
+  }
+
+  /* the project view, laid out like the owner's "aerolog" reference */
+  .pv {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 60% 40vh at 85% 70vh, rgba(190, 240, 170, 0.5), rgba(190, 240, 170, 0)),
+      linear-gradient(180deg, #d8f1ff, #f4fbff 60%, #dff3ff);
+    color: var(--color-ink);
+  }
+  .pv.growing {
+    visibility: hidden;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .pv.closing {
+    position: fixed;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    animation: pvOut 0.28s ease-out forwards;
+  }
+  @keyframes pvOut {
+    to {
+      opacity: 0;
+    }
+  }
+  .pv-hero {
+    position: relative;
+    height: 62vh;
+    background: #cdeaff center / cover;
+    transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pv.growing .pv-hero {
+    height: 100vh;
+  }
+  .pv-hero::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0 0;
+    background: linear-gradient(180deg, rgba(10, 60, 110, 0), rgba(10, 60, 110, 0.65));
+  }
+  .pv-title {
+    position: absolute;
+    left: 6vw;
+    right: 6vw;
+    bottom: 5vh;
+    z-index: 2;
+    color: #fff;
+    transition: opacity 0.35s 0.1s;
+  }
+  .pv-title h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(36px, 6vw, 92px);
+    line-height: 0.98;
+    text-shadow: 0 2px 0 rgba(0, 60, 120, 0.3);
+    outline: none;
+  }
+  .pv-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pv-tags li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .pv-body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 220px;
+    gap: 20px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 40px 14vh;
+    transition: opacity 0.35s 0.1s;
+  }
+  .pv.growing .pv-title,
+  .pv.growing .pv-body {
+    opacity: 0;
+  }
+  .pv-col,
+  .pv-main {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+  .pv-widget,
+  .pv-panel {
+    border-radius: 10px;
+    border: 1px solid #a9d3ea;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(236, 248, 255, 0.9));
+    box-shadow:
+      0 6px 18px rgba(0, 60, 120, 0.12),
+      inset 0 0 0 1px #fff;
+  }
+  .pv-widget {
+    overflow: hidden;
+  }
+  .pv-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 50, 100, 0.6);
+    background: linear-gradient(180deg, #4a9fd4, #2478b5 48%, #15639f 52%, #2b86c4);
+    border-bottom: 1px solid #125584;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  .pv-bar i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #b8f08a 45%, #4fae2a);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  }
+  .pv-wbody {
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .pv-wbody dl {
+    display: grid;
+    gap: 6px;
+  }
+  .pv-wbody dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pv-wbody dt {
+    font-weight: 700;
+  }
+  .pv-list {
+    display: grid;
+    gap: 4px;
+  }
+  .pv-list a,
+  .pv-list button,
+  .pv-soon {
+    display: block;
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .pv-list a,
+  .pv-list button {
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pv-list a:hover,
+  .pv-list button:hover {
+    background: linear-gradient(180deg, #fff, #d3eeff);
+  }
+  .pv-list a:focus-visible,
+  .pv-list button:focus-visible {
+    outline: 2px solid var(--color-sky1);
+    outline-offset: 1px;
+  }
+  .pv-soon {
+    opacity: 0.75;
+  }
+  .pv-panel {
+    margin: 0;
+    padding: 24px 28px;
+    line-height: 1.65;
+  }
+  .pv-panel h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .pv-intro {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .pv-chart {
+    display: grid;
+    place-items: center;
+    height: 220px;
+    margin-top: 14px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid #c5e4f5;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    background:
+      repeating-linear-gradient(90deg, rgba(42, 143, 230, 0.1) 0 1px, transparent 1px 48px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(200, 235, 255, 0.5));
+  }
+  /* narrower: one side column, with a clear strip on the right for the close bubble */
+  @media (max-width: 1339.98px) {
+    .pv-body {
+      grid-template-columns: 230px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      padding-right: 100px;
+    }
+    .pv-main {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .pv-right {
+      grid-column: 1;
+    }
+  }
+  @media (max-width: 819.98px) {
+    .pv-body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: none;
+      padding: 28px 32px 12vh 24px;
+    }
+    .pv-main {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .pv-right {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 639.98px) {
+    .pv-body {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 20px 28px 12vh 16px;
+    }
+    .pv-right {
+      grid-column: 1;
+    }
+    .pv-panel {
+      padding: 18px 20px;
+    }
+    .pv-title {
+      left: 20px;
+      right: 36px;
+    }
+  }
+
+  /* the close bubble, under the menu button; it wobbles as it comes to rest, and the button jolts */
+  .pv-close {
+    position: fixed;
+    top: 78px;
+    right: 30px;
+    z-index: 60;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    cursor: pointer;
+    animation: settle 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  /* milkier glass while a project is open: its photo can be dark, and these are written in ink */
+  :root:has(.pv:not(.closing)) #topnav,
+  :root:has(.pv:not(.closing)) #menuBtn:not(.open),
+  .pv-close {
+    background-color: rgba(228, 243, 255, 0.58);
+  }
+  .pv-close i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 2px;
+    margin: -1px 0 0 -10px;
+    border-radius: 2px;
+    background: var(--color-ink);
+    box-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
+  }
+  .pv-close i:nth-child(1) {
+    transform: rotate(45deg);
+  }
+  .pv-close i:nth-child(2) {
+    transform: rotate(-45deg);
+  }
+  .pv-close.popping {
+    animation: bubPop 0.16s ease-out forwards;
+  }
+  #menuBtn.jolt {
+    animation: jolt 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  @keyframes settle {
+    0% {
+      transform: scale(0.9, 1.12);
+    }
+    35% {
+      transform: scale(1.08, 0.93);
+    }
+    65% {
+      transform: scale(0.97, 1.03);
+    }
+  }
+  @keyframes jolt {
+    25% {
+      transform: scale(1.08, 0.92);
+    }
+    55% {
+      transform: scale(0.96, 1.05);
+    }
+    80% {
+      transform: scale(1.02, 0.98);
+    }
+  }
+  @keyframes bubPop {
+    to {
+      transform: scale(1.25);
+      opacity: 0;
+    }
   }
 }
