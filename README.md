@@ -202,8 +202,9 @@ The site was built in stages, each with a written plan and its own branch.
 | 4. Hero | [`2026-10-23-hero.md`](docs/superpowers/plans/2026-10-23-hero.md) | `src/home/hero/` |
 | 5. Systems HUD | [`2026-10-26-hud.md`](docs/superpowers/plans/2026-10-26-hud.md) | `src/home/hud/`, `src/content/hud.ts` |
 | 6. Contact | [`2026-10-30-contact.md`](docs/superpowers/plans/2026-10-30-contact.md) | `src/contact/`, `src/pages/Contact.tsx` |
+| 7. About | [`2026-12-17-about.md`](docs/superpowers/plans/2026-12-17-about.md) | `src/home/about/`, `src/content/about.ts` |
 
-Still to come: About, Pipeline, Say hi, Projects, and an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
+Still to come: Pipeline, Say hi, Projects, and an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
 
 ## Development Conventions
 

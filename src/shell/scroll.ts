@@ -7,6 +7,7 @@
  */
 import { isCalm } from '../engine/calm';
 import { layout, type SectionBox } from '../engine/layout';
+import { ABOUT_STEPS } from '../home/about/aboutModel';
 import { addFrameTask } from '../engine/loop';
 import { clamp, ease, lerp } from '../engine/math';
 import { getShell } from './shellState';
@@ -24,12 +25,18 @@ const holdEnd = (s: SectionBox, vh: number) => s.top + Math.max(0, s.h - vh);
 
 const uniqSorted = (ys: number[]) => [...new Set(ys)].sort((a, b) => a - b);
 
-/** Home's keyboard stops: section tops (the HUD is one window: its top, no hold), About's and Say hi's hold ends, and the pipeline's four stages. */
+/** About's step anchors as scroll positions, whole px: one per step of its build-up, the last at its hold end. None while it doesn't pin. */
+export function aboutStepStops(about: SectionBox, vh: number): number[] {
+  const hold = Math.max(0, about.h - vh);
+  return hold > 0 ? ABOUT_STEPS.map((s) => Math.round(about.top + hold * s.at)) : [];
+}
+
+/** Home's keyboard stops: section tops (the HUD is one window: its top, no hold), About's steps, Say hi's hold end, and the pipeline's four stages. */
 export function homeStops(b: HomeBoxes, vh: number): number[] {
   const aT = b.about.top, aE = holdEnd(b.about, vh);
   const pT = b.pipeline.top, pE = holdEnd(b.pipeline, vh);
   const tT = b.talk.top, tE = holdEnd(b.talk, vh);
-  return uniqSorted([0, b.hud.top, aT, aE, pT, pT + (pE - pT) / 3, pT + (2 * (pE - pT)) / 3, pE, tT, tE]);
+  return uniqSorted([0, b.hud.top, aT, ...aboutStepStops(b.about, vh), aE, pT, pT + (pE - pT) / 3, pT + (2 * (pE - pT)) / 3, pE, tT, tE]);
 }
 
 /** Contact's stops: the links at the top, then the music. A missing section (top 0) is no stop. */

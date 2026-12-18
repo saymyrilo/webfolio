@@ -1,6 +1,6 @@
 # Changes — done and still to do
 
-Last updated 2026-10-30. Everything is local: nothing has been pushed to GitHub or deployed.
+Last updated 2026-12-17. Live at https://saymyrilo.github.io/webfolio/: every push to `main` deploys.
 Detailed notes live in `handoff/HANDOFF.md` (behaviour and decisions), `docs/notes/performance-rules.md` (speed
 numbers) and `docs/superpowers/plans/` (one plan per stage).
 
@@ -56,6 +56,16 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 - The music stops when you leave Contact and pauses when you switch tabs; calm mode keeps the ring flat.
 - Phones: one column, and the soundtrack heading clears the top bar.
 
+### Plan 7: About (built from the v44 mockup, branch `build/about`)
+- A pinned scene you scroll through, like justus-john.com's KI section in Aero glass: the question "What can Cirilo
+  build with my data?" types itself with an autocomplete ghost → token chips with their ids → an embedding grid → one
+  column per token → self-attention arcs → a feed-forward network (layer 01–12/12) → five answer cards that write
+  themselves, each picked from three candidates with odds. Scrolling up plays it backwards.
+- **Step anchors:** Prompt, Tokens, Embedding, Self-attention, Feed-forward, Answers. ↓/↑ stop at each one, and the step
+  list on the left (a row of numbers along the bottom on phones) shows where you are; click one to glide there.
+- Calm mode shows each step's finished picture. Screen readers get the question and the five answers as text.
+- The card lines are placeholder copy: change them in `src/content/about.ts`.
+
 ### Cleanup
 - Removed two project images nothing used (`futuristic_spaceship_command_center`, `nokia_morph_green_concept`).
 
@@ -78,8 +88,7 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
   little blocky; a few widget tests are thin (see the review notes in HANDOFF.md).
 
 ### Next plans (from the owner's 2026-10-23 list)
-1. **About:** ML/AI graphic with step anchors per `new-refs/ml-graphic` (token → embedding → self-attention → feed-forward →
-   answers: data pipelines, cloud warehouses, security monitoring, dashboards, automation).
+1. ~~**About:** ML/AI graphic with step anchors~~ Built (Plan 7 above).
 2. **Pipeline:** the WMP-style play bar with five buttons per `new-refs/pics/play-buttons.jpg`.
 3. **Say hi:** port from the mockup, without the "synced…" readout and the "move cursor" hint.
 4. **Projects** (grid agreed 2026-10-30, project view still to discuss; mockup
@@ -89,11 +98,12 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
    - soft 2000s screen dots over each tile's picture only, kept while the tile grows and in the project view;
    - v44 wall motion sideways: glide, shrink when fast, bob, lean, drift toward the mouse, 1 s spotlight;
    - project view laid out per `main-layout-fruitger-aero-marked.jpg`: what it holds is still open.
-5. **HUD interaction:** make the HUD interactive (it is look-only now), and connect the v3 data source.
-6. ~~**Fonts:** swap the stand-ins for the real faces~~ Done on `build/fonts`: 02.10 by Fenotype (menu and HUD titles) and
+5. **HUD interaction:** make the HUD interactive (it is look-only now), and connect the v3 data source (later, per you,
+   2026-12-17).
+6. ~~**Fonts:** swap the stand-ins for the real faces~~ Done and live: 02.10 by Fenotype (menu and HUD titles) and
    Bicrode by Uncarving (page-map labels), self-hosted in `src/assets/fonts/`. Bicrode's download is marked
    "Personal Use Only" and 02.10 is flagged restricted-embedding: buy web licences before treating them as cleared.
-7. **Deploy:** when you decide to publish, push and let the GitHub Pages workflow run (currently on hold by your request).
+7. ~~**Deploy**~~ Live since 2026-12-17 (GitHub Actions, on every push to `main`).
 
 ### Leftover files you can delete yourself
 These are outside git, so deleting them can't be undone (the assistant was not allowed to). None are needed:

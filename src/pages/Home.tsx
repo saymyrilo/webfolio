@@ -1,5 +1,6 @@
 import { Component, lazy, startTransition, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { layout } from '../engine/layout';
+import About from '../home/about/About';
 import Hero from '../home/hero/Hero';
 
 /** The HUD is its own chunk: fetched when the browser is idle after the first paint, mounted when near. */
@@ -111,7 +112,9 @@ export default function Home() {
         </h2>
         <HudSlot />
       </Section>
-      <Placeholder id="about" title="About" />
+      <Section id="about" bare className="about-section">
+        <About />
+      </Section>
       <Placeholder id="pipeline" title="Pipeline" />
       <Placeholder id="talk" title="Say hi" />
     </main>
