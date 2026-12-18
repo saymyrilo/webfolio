@@ -1,8 +1,8 @@
 # Webfolio handoff
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
-Last updated **2026-12-17**: Plans 1–6, the real title fonts and the new contact details are merged into `main` and live;
-Plan 7 (About) is built on `build/about`.
+Last updated **2026-12-17**: Plans 1–7 (through About), the real title fonts and the new contact details are merged into
+`main` and live; Plan 8 (Pipeline) is built on `build/pipeline`.
 
 ## The project
 - Personal portfolio for **Cirilo** (data engineering & cybersecurity). GitHub repo `webfolio`, to be hosted on GitHub Pages at `/webfolio/`.
@@ -22,14 +22,15 @@ Plan 7 (About) is built on `build/about`.
   - quick fixes;
   - Hero (bubbles, sun + light leak, chrome liquid title, aurora ribbons);
   - the Systems HUD on Home plus a performance pass;
-  - Contact (links + the Aero soundtrack).
+  - Contact (links + the Aero soundtrack);
+  - About (the ML graphic with six step anchors).
 
   Also on `main` (2026-12-17): the README, the real 02.10 and Bicrode fonts, and the contact details
-  `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. **Plan 7 (About)** is built on
-  `build/about`, not yet merged. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
+  `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. **Plan 8 (Pipeline)** is built on
+  `build/pipeline`, not yet merged. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
   the `#` to force the WebGL-off title path, as in the owner's Firefox).
   **Fix later:** in the owner's Firefox (WebGL off) the bubbles still glitch and the HUD pauses ~2 s after loading; see
-  "Known issues (fix later)" below. Next: Pipeline, Say hi, Projects (order and details in `CHANGES.md`).
+  "Known issues (fix later)" below. Next: Say hi, Projects (order and details in `CHANGES.md`).
 
 ## Owner's details (already in the mockup)
 - Name **Cirilo** (hero shows `CIRILO`). Subtitle: `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`.
@@ -109,14 +110,14 @@ Plan 7 (About) is built on `build/about`.
   embedding grid → one column per token → self-attention arcs → feed-forward net (layer 01–12/12) → autoregressive: for each of
   5 cards a bead runs out, 3 candidates with odds show, the card writes itself (Data pipelines, Cloud warehouses, Security
   monitoring, Dashboards, Automation — placeholder copy in `ACARDS`). Plays backwards when scrolling up.
-  **Real build (Plan 7, `docs/superpowers/plans/2026-12-17-about.md`, branch `build/about`):** `src/home/about/` —
+  **Real build (Plan 7, `docs/superpowers/plans/2026-12-17-about.md`, live):** `src/home/about/` —
   `About.tsx` pins a one-window stage (`.about-pin`, sticky) in the 640vh `#about`; `drawAbout.ts` paints a frame for the pin
   progress; `aboutModel.ts` holds the timeline and the six **step anchors** (Prompt 0.12, Tokens 0.235, Embedding 0.37,
   Self-attention 0.51, Feed-forward 0.675, Answers 1). The anchors are ↓/↑ keyboard stops (`aboutStepStops` in
   `src/shell/scroll.ts`) and a clickable step list down the left (a row of numbers along the bottom below 820 px). Copy in
   `src/content/about.ts`; the card lines are still placeholder copy for the owner to replace.
 - (old About text removed) **Pipeline** (pinned; Ingest/Transform/Store/Serve; WMP-style player with bold icons; green rail reaching past
-  Ingest and Serve; camera springs ~5% on stage change), **Say hi** (bubble letters; circular gap round the cursor (r 50 × window scale) with a soft,
+  Ingest and Serve; camera springs ~5% on stage change; real build: "Plan 8 (Pipeline)" below), **Say hi** (bubble letters; circular gap round the cursor (r 50 × window scale) with a soft,
   flowing spring; the crossing fish pushes the same way at its own size; readout), **Contact me** bubble that pops (with sound) before the page transition.
 - **Aurora ribbons** (replaced the green wireframe spiral in round 42): 4 translucent Vista-style light ribbons (green, teal, sky
   blue) down the right 30vw of every page (`#spiral` canvas, `RIBBONS` + `drawSpirals`). Each snakes, twists through itself, has a
@@ -143,7 +144,6 @@ Plan 7 (About) is built on `build/about`.
 
 ## Next / open
 - Remaining plans, in order:
-  - **Pipeline:** 5-button play bar, per `new-refs/pics/play-buttons.jpg`.
   - **Say hi:** port without the readout or hint.
   - **Projects:** grid agreed with the owner on 2026-10-30 (see `CHANGES.md` item 4: aquarium video behind, 3 × 4 tiles
     wrapping sideways only, soft screen dots on tile pictures, v44 wall motion sideways); the project view's contents are
@@ -151,7 +151,7 @@ Plan 7 (About) is built on `build/about`.
 
   Then: HUD interaction plus the v3 data source (owner, 2026-12-17: later; "v3" was never defined, the HUD shows sample
   data from `src/content/hud.ts`). Firefox recording also later.
-- The mockup (`scripts/preview.sh`, v44) is still the source for Pipeline, Say hi and Projects; keep it.
+- The mockup (`scripts/preview.sh`, v44) is still the source for Say hi and Projects; keep it.
 - Leftovers outside git that can be deleted by hand (commands in `CHANGES.md`):
   - old mockup sessions;
   - rounds v9–v43;
@@ -298,6 +298,30 @@ Plan 7 (About) is built on `build/about`.
 - **Screen readers:** sr-only h2 "About", the question and the five answers as a list; the canvas is `aria-hidden`.
 - **Checking it in the browser pane:** when the pane is hidden, frames arrive late, so the step list can look one step behind
   in a screenshot (its 0.3 s colour fade shows mid-change). Read `aria-current` after a frame instead.
+
+## Plan 8 (Pipeline) — decisions and carry-forwards
+- **Where:** `src/home/pipeline/` (`Pipeline.tsx`, `pipelineModel.ts`, `drawPipeline.ts`), copy in `src/content/pipeline.ts`,
+  plan `docs/superpowers/plans/2026-12-17-pipeline.md`. Section `#pipeline`, 420vh: a sticky sky layer (z 0, below the
+  ribbons) and a sticky stage (z 2): text on the left third, the picture on the right two thirds, the player bar under both.
+- **Every control moves the page.** The four stages are scroll positions (`pipelineStageStops`, the same as the ↓/↑ stops), so
+  the bar, the keys, the scrollbar and the menu always agree. Stopped between two stages, the shell's nudge glides to the
+  closer one (`nudgeTarget`), as in v44.
+- **The five buttons** (owner asked for the five in `new-refs/pics/play-buttons.jpg`; the mapping is mine, easy to change):
+  Play/Pause (big; rests 3 s on each stage, glides on, stops at Serve; from Serve it starts again at Ingest) · Stop (back to
+  Ingest) · Previous stage (|◀) · Rewind (◀◀) and Fast forward (▶▶): a click steps a stage, held ≥ 0.28 s they scrub (a
+  stage per 0.9 s), and letting go settles on the nearest stage.
+- **Plays by itself once per visit** (v44): pinned and not scrolled for 0.28 s → Play. Never in calm. A wheel, touch, key or
+  click outside the bar stops it; a navigation key also drops playing's glide, so ↓ steps from where you are. Leaving the
+  section re-arms it.
+- **The rail** is a `role="slider"` (0–3, value text = stage name; ←/→/↑/↓ step, Home/End). Drag the knob (it glows), or
+  click the rail to glide to the nearest stage. The green fill is out of the layout flow on purpose: its px width once
+  widened the phone bar past the screen.
+- **Camera:** springs after the scroll (`springStep`, ~5% overshoot on a 1.2 s glide, settles ~1.4 s later); calm follows
+  exactly. Draws only when the camera moved; ~0.2 ms per draw at 683 × 650, DPR 1.5.
+- **Screen readers:** sr-only h2 "Pipeline" and the four stages (name, line, tools); the visible text and canvas are
+  `aria-hidden`; the bar is a labelled group.
+- **Narrow (< 820 px):** text on top (88 px under the top bar), the picture, then the bar with its buttons above the rail;
+  fixed-size parts of the picture scale with `pictureScale` (≥ 0.5). Checked at 375, 320 and 768 wide.
 
 ## Gotchas found along the way
 - SVG ids `gooA`/`gooB` belong to the player-button filters; the close-bubble split uses `blobA`/`blobB` + `blobGoo`.

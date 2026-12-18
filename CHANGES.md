@@ -56,7 +56,7 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 - The music stops when you leave Contact and pauses when you switch tabs; calm mode keeps the ring flat.
 - Phones: one column, and the soundtrack heading clears the top bar.
 
-### Plan 7: About (built from the v44 mockup, branch `build/about`)
+### Plan 7: About (built from the v44 mockup)
 - A pinned scene you scroll through, like justus-john.com's KI section in Aero glass: the question "What can Cirilo
   build with my data?" types itself with an autocomplete ghost → token chips with their ids → an embedding grid → one
   column per token → self-attention arcs → a feed-forward network (layer 01–12/12) → five answer cards that write
@@ -65,6 +65,16 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
   list on the left (a row of numbers along the bottom on phones) shows where you are; click one to glide there.
 - Calm mode shows each step's finished picture. Screen readers get the question and the five answers as text.
 - The card lines are placeholder copy: change them in `src/content/about.ts`.
+
+### Plan 8: Pipeline (built from the v44 mockup, branch `build/pipeline`)
+- A pinned scene: Ingest, Transform, Store and Serve on the left, and on the right bubbles of data that pour into a tank,
+  sort into lanes, settle onto table shelves and stack into a dashboard, with a camera that slides and springs between them.
+- **The player bar** from `play-buttons.jpg`, in brushed silver: Play/Pause, Stop, Previous, Rewind and Fast forward (hold
+  ◀◀ or ▶▶ to scrub), the four stage names with their dots, and the green rail with a knob you can drag.
+- It plays through the stages by itself once you stop on it (not in calm mode); any scroll, key or click takes over. ↓/↑ stop
+  at each stage, and stopping between two settles on the closer one.
+- The button mapping is my reading of the picture (Stop goes back to Ingest; Previous steps back a stage); say if you want it
+  different.
 
 ### Cleanup
 - Removed two project images nothing used (`futuristic_spaceship_command_center`, `nokia_morph_green_concept`).
@@ -89,7 +99,7 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 
 ### Next plans (from the owner's 2026-10-23 list)
 1. ~~**About:** ML/AI graphic with step anchors~~ Built (Plan 7 above).
-2. **Pipeline:** the WMP-style play bar with five buttons per `new-refs/pics/play-buttons.jpg`.
+2. ~~**Pipeline:** the WMP-style play bar with five buttons~~ Built (Plan 8 above).
 3. **Say hi:** port from the mockup, without the "synced…" readout and the "move cursor" hint.
 4. **Projects** (grid agreed 2026-10-30, project view still to discuss; mockup
    `.superpowers/brainstorm/29142-1793394522/content/projects-grid-v2.html`):
