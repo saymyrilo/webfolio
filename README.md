@@ -217,7 +217,9 @@ Still to come: About, Pipeline, Say hi, Projects, and an interactive HUD with li
 
 ## Acknowledgments
 
-- Fonts, all under the SIL Open Font License and self-hosted through [Fontsource](https://fontsource.org/): Fredoka, Nunito, Audiowide (stand-in for Phenotype) and Racing Sans One (stand-in for Bicrode).
+- Fonts: Fredoka, Nunito and Audiowide, under the SIL Open Font License and self-hosted through [Fontsource](https://fontsource.org/);
+  02.10 by Fenotype for the menu and HUD titles and Bicrode by Uncarving for the page-map labels, self-hosted from `src/assets/fonts/`
+  and covered by their designers' own licences.
 - The motion was inspired by Bhuvan S Prasad's portfolio (menu, cursor frames, page map) and the Frutiger Aero design era.
 - Built with help from [Claude Code](https://claude.com/claude-code); the plans in `docs/superpowers/plans/` record each stage.
 - Licensed under the [MIT License](LICENSE).
