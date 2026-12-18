@@ -1,6 +1,6 @@
 import { setCalm } from '../engine/calm';
 import { setShell } from './shellState';
-import { cancelGlide, glideTarget, glideTo, homeStops, contactStops, nextStop, nudgeTarget, startScroll } from './scroll';
+import { aboutStepStops, cancelGlide, glideTarget, glideTo, homeStops, contactStops, nextStop, nudgeTarget, startScroll } from './scroll';
 
 const b = { hero: { top: 0, h: 800 }, hud: { top: 800, h: 800 }, about: { top: 1600, h: 1760 }, pipeline: { top: 3360, h: 3200 }, talk: { top: 6560, h: 1600 } };
 
@@ -30,8 +30,14 @@ afterEach(() => {
 });
 
 describe('stops (pure)', () => {
-  it('homeStops: section tops, hold ends and the pipeline thirds', () => {
-    expect(homeStops(b, 800)).toEqual([0, 800, 1600, 2560, 3360, 4160, 4960, 5760, 6560, 7360]);
+  it('homeStops: section tops, About\'s six steps, hold ends and the pipeline thirds', () => {
+    // About pins from 1600 for 960 px: its steps sit at 0.12, 0.235, 0.37, 0.51, 0.675 and 1 of that
+    expect(homeStops(b, 800)).toEqual([0, 800, 1600, 1715, 1826, 1955, 2090, 2248, 2560, 3360, 4160, 4960, 5760, 6560, 7360]);
+  });
+
+  it('aboutStepStops: one whole-px stop per step, none while About does not pin', () => {
+    expect(aboutStepStops(b.about, 800)).toEqual([1715, 1826, 1955, 2090, 2248, 2560]);
+    expect(aboutStepStops({ top: 1600, h: 800 }, 800)).toEqual([]);
   });
 
   it('homeStops include the HUD top', () => {

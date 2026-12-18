@@ -1943,3 +1943,122 @@ html.cur-off .cur-tag {
     }
   }
 }
+
+/* About: a stage pinned inside the 640vh section, where scrolling scrubs the ML build-up (src/home/about/).
+   The stage sits above the aurora ribbons (z 1); the section's background stays below them, so they show through
+   the canvas where it is empty. */
+@layer components {
+  .about-section {
+    height: 640vh;
+    background: linear-gradient(180deg, #ebf8ff 0%, #dff3ff 100%);
+  }
+  .about-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .about-cv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .about-eyebrow {
+    position: absolute;
+    top: 5.5vh;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+  }
+  /* the step anchors: a slim list down the left, the current step marked by a green rule */
+  .about-steps {
+    position: absolute;
+    left: 4vw;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .about-steps ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 2px solid rgba(11, 63, 107, 0.12);
+  }
+  .about-steps button {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-left: -2px;
+    padding: 6px 12px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: none;
+    font: 600 11px ui-monospace, Menlo, monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9ab4ca;
+    cursor: pointer;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .about-steps .n {
+    opacity: 0.7;
+  }
+  .about-steps button.is-done {
+    color: #5a7f9f;
+  }
+  .about-steps button.is-on {
+    color: var(--color-sky1);
+    border-left-color: var(--color-lime);
+  }
+  .about-steps button:hover,
+  .about-steps button:focus-visible {
+    color: var(--color-ink);
+  }
+  .about-steps button:focus-visible {
+    outline: 2px solid var(--color-sky1);
+    outline-offset: 2px;
+  }
+  /* narrow: a row of step numbers along the bottom; the names stay for screen readers */
+  @media (max-width: 819.98px) {
+    /* below the top bar's pill and menu button */
+    .about-eyebrow {
+      top: 86px;
+    }
+    .about-steps {
+      left: 0;
+      right: 0;
+      top: auto;
+      bottom: 3vh;
+      transform: none;
+    }
+    .about-steps ol {
+      flex-direction: row;
+      justify-content: center;
+      border-left: 0;
+    }
+    .about-steps button {
+      margin: 0;
+      padding: 8px;
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .about-steps button.is-on {
+      border-bottom-color: var(--color-lime);
+    }
+    .about-steps .l {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}

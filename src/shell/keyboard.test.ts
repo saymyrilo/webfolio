@@ -45,12 +45,12 @@ describe('keyboard stops', () => {
     const e = press('ArrowDown');
     expect(e.defaultPrevented).toBe(true);
     expect(glideTarget()).toBe(800);
-    press(' '); // pressing again mid-glide continues from where it's headed
-    expect(glideTarget()).toBe(1760);
-    press('ArrowRight');
-    expect(glideTarget()).toBe(2560);
+    press(' '); // pressing again mid-glide continues from where it's headed: About's first step (0.12 of its 960 px hold)
+    expect(glideTarget()).toBe(915);
+    press('ArrowRight'); // its second step (0.235)
+    expect(glideTarget()).toBe(1026);
     press(' ', { shiftKey: true });
-    expect(glideTarget()).toBe(1760);
+    expect(glideTarget()).toBe(915);
     press('ArrowUp');
     expect(glideTarget()).toBe(800);
     press('ArrowLeft');
@@ -143,8 +143,8 @@ describe('keyboard stops', () => {
     registerBoxes(b);
     docH = 2000; // max scroll 1200
     const stop = startKeyboard(() => '/');
-    press('ArrowDown');
-    press('ArrowDown');
+    // 800, then About's steps 915, 1026, 1155, and 1290 clamped to 1200 (the rest clamp there too)
+    for (let i = 0; i < 5; i++) press('ArrowDown');
     expect(glideTarget()).toBe(1200);
     expect(press('ArrowDown').defaultPrevented).toBe(false);
     expect(glideTarget()).toBe(1200);
