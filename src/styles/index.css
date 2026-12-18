@@ -4,10 +4,25 @@
 @import "@fontsource/fredoka/700.css";
 @import "@fontsource/nunito/500.css";
 @import "@fontsource/nunito/700.css";
-/* Open-licence (SIL OFL 1.1) stand-ins, Latin only: Audiowide for "Phenotype", Racing Sans One for "Bicrode". */
+/* Audiowide (SIL OFL 1.1) fills in the characters 02.10 lacks (":", "/", "_" in the HUD title). */
 @import "@fontsource/audiowide/latin-400.css";
-@import "@fontsource/racing-sans-one/latin-400.css";
 @import "tailwindcss";
+
+/* The owner's title faces: 02.10 by Fenotype (menu and HUD titles) and Bicrode by Uncarving (page-map labels). */
+@font-face {
+  font-family: "Fenotype 0210";
+  src: url("../assets/fonts/0210-fenotype.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bicrode";
+  src: url("../assets/fonts/bicrode.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   --color-ink: #0b3f6b;
@@ -19,8 +34,8 @@
 
   --font-display: "Fredoka", "Baloo 2", "Varela Round", system-ui, sans-serif;
   --font-body: "Nunito", "Segoe UI", "Frutiger", "Myriad Pro", system-ui, sans-serif;
-  --font-wide: "Audiowide", "Fredoka", system-ui, sans-serif;            /* stands in for Phenotype */
-  --font-heavy: "Racing Sans One", "Fredoka", system-ui, sans-serif;     /* stands in for Bicrode */
+  --font-wide: "Fenotype 0210", "Audiowide", "Fredoka", system-ui, sans-serif;
+  --font-heavy: "Bicrode", "Fredoka", system-ui, sans-serif;
 }
 
 /* The Aero scrollbar replaces the native one. */
@@ -541,11 +556,12 @@ html.cur-off .cur-tag {
     outline: 2px solid var(--color-sky1);
     outline-offset: -2px;
   }
-  /* Titles in the wide face (Audiowide, standing in for Phenotype); the font-wide class emits the variable. */
+  /* Titles in the wide face (02.10 by Fenotype); the font-wide class emits the variable. */
   #menu .mi .t {
     font-family: var(--font-wide);
     font-weight: 400;
-    font-size: clamp(30px, 4.6vh, 58px);
+    /* 02.10 is wide ("Projects" is ~9.7em), so narrow screens size by width too; desktop stays at 4.6vh */
+    font-size: clamp(16px, min(4.6vh, calc(4.3vw - 6px)), 58px);
     line-height: 1.05;
     transition:
       transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -728,7 +744,7 @@ html.cur-off .cur-tag {
   #mapFly .mgreen {
     border-radius: 999px 999px 0 0;
   }
-  /* a marker per stop, left of the track: a grey line the length of its region and its name (Racing Sans One via font-heavy); click goes there */
+  /* a marker per stop, left of the track: a grey line the length of its region and its name (Bicrode via font-heavy); click goes there */
   #menu .mmark {
     position: absolute;
     right: calc(100% + 4px);
@@ -877,6 +893,10 @@ html.cur-off .cur-tag {
   }
   @media (max-width: 640px) {
     #menu .mprev {
+      display: none;
+    }
+    /* phones: no room beside the map for the small row labels */
+    #menu .mi em {
       display: none;
     }
   }
@@ -1397,8 +1417,10 @@ html.cur-off .cur-tag {
     box-shadow:
       0 6px 16px rgba(40, 110, 10, 0.25),
       inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    font-size: 34px;
-    line-height: 1.1;
+    /* 02.10 runs wide: 30px on one line fits the plate; the taller line keeps the plate's height */
+    font-size: 30px;
+    line-height: 1.25;
+    white-space: nowrap;
     color: var(--color-ink);
     overflow: hidden;
   }
@@ -1664,7 +1686,8 @@ html.cur-off .cur-tag {
       min-height: 48px;
     }
     .hud-title-text {
-      font-size: 22px;
+      /* the title is ~18.7em wide in 02.10: shrink with the screen so it stays on one line */
+      font-size: min(22px, calc(5.3vw - 2px));
       overflow-wrap: anywhere;
     }
   }
