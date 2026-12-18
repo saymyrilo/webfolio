@@ -11,13 +11,13 @@ import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, u
 import { Link, useHref } from 'react-router-dom';
 import { projects, projectsHint, projectsTankVideo } from '../content/projects';
 import { isCalm, useCalm } from '../engine/calm';
-import { sizeCanvas } from '../engine/canvas';
+import { canvasDPR } from '../engine/canvas';
 import { layout } from '../engine/layout';
 import { addFrameTask } from '../engine/loop';
 import { clamp, lerp } from '../engine/math';
 import { popBubble } from '../shell/popBubble';
 import { getShell, pageHidden } from '../shell/shellState';
-import { drawTank, makeTank, type Tank } from './tank';
+import { makeTank, type Tank } from './tank';
 import { fillTile, makeTile, type TileParts } from './tile';
 import {
   ROWS,
@@ -75,7 +75,7 @@ export default function Wall({ ref, covered, onOpen }: Props) {
   const [hint, setHint] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const tilesRef = useRef<HTMLDivElement>(null);
-  const tankRef = useRef<HTMLCanvasElement>(null);
+  const tankRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const vigRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -99,12 +99,11 @@ export default function Wall({ ref, covered, onOpen }: Props) {
   useEffect(() => {
     const root = rootRef.current;
     const holder = tilesRef.current;
-    const cv = tankRef.current;
+    const sea = tankRef.current;
     const vig = vigRef.current;
-    if (!root || !holder || !cv || !vig) return;
+    if (!root || !holder || !sea || !vig) return;
 
     let geo: WallGeo | null = null;
-    let g: CanvasRenderingContext2D | null = null;
     let tank: Tank | null = null;
     let slots: Slot[] = [];
     const m = { ox: 0, wv: 0, goal: null as number | null };
@@ -158,9 +157,7 @@ export default function Wall({ ref, covered, onOpen }: Props) {
         s.el.style.width = `${geo.TW}px`;
         s.el.style.height = `${geo.TH}px`;
       }
-      // no 2D canvas at all (very old browsers, jsdom): the tiles still work, over a plain blue
-      g = cv.getContext('2d') ? sizeCanvas(cv, W, H) : null;
-      tank = g ? makeTank(g, W, H, cv.width / W) : null;
+      tank = makeTank(sea, W, H, canvasDPR(), projectsTankVideo !== null);
       place(performance.now(), 1, isCalm());
     };
 
@@ -231,7 +228,7 @@ export default function Wall({ ref, covered, onOpen }: Props) {
         } else stillSig = '';
         place(t, steps, calm);
         light(steps, calm);
-        if (g && tank) drawTank(g, tank, calm ? 0 : t, m.ox, calm ? 0 : steps, projectsTankVideo !== null);
+        tank?.step(calm ? 0 : t, m.ox, calm ? 0 : steps);
       },
     });
 
@@ -356,6 +353,7 @@ export default function Wall({ ref, covered, onOpen }: Props) {
       document.removeEventListener('pointerout', onOut);
       window.removeEventListener('keydown', onKey);
       holder.replaceChildren();
+      sea.replaceChildren();
     };
   }, [base]);
 
@@ -378,7 +376,8 @@ export default function Wall({ ref, covered, onOpen }: Props) {
     <>
       <div className="pj-tank" aria-hidden="true">
         {projectsTankVideo && <video ref={videoRef} src={`${import.meta.env.BASE_URL}media/${projectsTankVideo}`} muted loop playsInline autoPlay />}
-        <canvas ref={tankRef} />
+        <div ref={tankRef} className="pj-sea" />
+        <div className="pj-glass" />
       </div>
       <div ref={rootRef} className="pj" data-cursor="drag" inert={covered}>
         <h1 className="sr-only">Projects</h1>

@@ -57,7 +57,8 @@ beforeEach(() => {
   vi.stubGlobal('cancelAnimationFrame', () => {});
   // jsdom has no 2D context: any method is a no-op, gradients take colour stops.
   const grad = () => ({ addColorStop: () => {} });
-  const ctx = new Proxy({} as Record<string, unknown>, {
+  const createImageData = (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }); // the aquarium's light
+  const ctx = new Proxy({ createImageData } as Record<string, unknown>, {
     get: (o, k: string) => (k in o ? o[k] : (o[k] = k.startsWith('create') ? grad : () => {})),
     set: (o, k: string, v) => ((o[k] = v), true),
   });

@@ -2618,7 +2618,8 @@ html.cur-off .cur-tag {
   .pj-hint,
   .pv-close {
     backdrop-filter: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.3));
+    /* the image only: the hint and the close bubble keep their own tint under it */
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.3));
   }
 }
 
@@ -2628,15 +2629,46 @@ html.cur-off .cur-tag {
     position: fixed;
     inset: 0;
     z-index: 0;
-    background: linear-gradient(180deg, #62d2ff, #1d86d6 30%, #0c519e 72%, #083a76);
+    overflow: hidden;
+    /* the surface catching the light, over deep water */
+    background:
+      linear-gradient(180deg, rgba(235, 252, 255, 0.55), rgba(235, 252, 255, 0) 8%),
+      linear-gradient(180deg, #62d2ff, #1d86d6 30%, #0c519e 72%, #083a76);
   }
-  .pj-tank video,
-  .pj-tank canvas {
+  .pj-tank video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* the tank's pieces are painted once and only ever moved (tank.ts) */
+  .pj-sea {
+    position: absolute;
+    inset: 0;
+  }
+  .pj-sea > *,
+  .pj-sea canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    will-change: transform;
+  }
+  .pj-sea > canvas {
+    transform-origin: 0 0;
+  }
+  .pj-sea > .pj-light {
+    width: 100%;
+    height: 90%;
+    overflow: hidden;
+    will-change: auto;
+  }
+  /* the lamp's glass: darker toward the corners */
+  .pj-glass {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75vmax 75vmax at 50% 45%, rgba(0, 25, 70, 0) 30%, rgba(0, 25, 70, 0.38));
   }
   .pj {
     position: fixed;

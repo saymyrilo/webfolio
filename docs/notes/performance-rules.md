@@ -130,3 +130,26 @@ Rules learned:
 - Don't combine `contain: paint` with a continuously animated child inside a `will-change` layer (Firefox re-rasterises).
 - `backdrop-filter` over anything that animates is a per-frame cost in Firefox; keep what is behind frosted glass still.
 - On the CPU, move pixels (warp a pre-shaded image) rather than re-shade them every frame.
+- Don't repaint a window-sized canvas every frame: with WebGL off, Firefox paints canvases on the CPU. Paint each piece once
+  on its own small canvas and move it with transforms (see below).
+
+### Projects (2026-12-18, owner's report: "laggy and slow")
+
+Measured in a foreground Firefox window (Apple M3, 1440 × 900, DPR 2, 60 Hz) with the owner's settings (`webgl.disabled`,
+fingerprinting protection), dev server, driven over WebDriver BiDi. Cause found by switching layers off one at a time: hiding the
+tiles, dots, shadows, spotlight or ribbons changed nothing; stopping the tank's drawing brought back 60 fps.
+
+| State | Before | After |
+|---|---|---|
+| Wall, idle | 18.9 fps (53 ms a frame) | 60 fps (p95 18 ms) |
+| Wall, drifting | 17.1 fps (58 ms) | 60 fps |
+| Spotlight; wheel; opening; project page scrolling | not measured | 60 fps, no frame over 20 ms |
+
+- **Cause:** the tank painted one window-sized canvas about ten times over per frame (back layer, two sheets of caustics, five
+  rays, the glass).
+- **Fix:** `tank.ts` paints every piece once and moves it with transforms; water and glass are CSS; only the air stone's
+  strip of bubbles (under 8 % of the window, guarded by `tank.test.ts`) is still painted per frame. The same with WebGL on.
+- **Left:** one ~70 ms frame on a visit's first press, the audio start-up described above.
+- **Lesson:** the first figure (1.6 ms a frame) came from a synchronous loop in the Chromium Browser pane, where the GPU paints
+  canvases. It says nothing about Firefox with WebGL off. Time new sections in a real Firefox window before calling them done.
+- Home and Contact in the same setup: 60 fps in every section; scrolling Home top to bottom 59.5 fps.

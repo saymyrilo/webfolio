@@ -358,9 +358,11 @@ source, the Firefox recording.
 - **One route, `projects/:slug?`,** so the wall stays mounted under an open project. The page is a small state machine
   (`growing` → `open` → `closing`) that follows the URL: a click, Back, Forward and a typed address all take the same path.
   An unknown slug redirects to the wall. No page flood between the wall and a project (they count as one page).
-- **Tank:** drawn on one canvas (`tank.ts`), because the mockup's `tank.jpg` is the owner's reference picture, which stays off
-  the public site. Set `projectsTankVideo` to a file name in `public/media/` and a looping video takes its place; the canvas
-  then draws only the rays and the glass. 1.6 ms a frame at 1440 × 900, 0.5 ms on a phone.
+- **Tank:** drawn in code (`tank.ts`), because the mockup's `tank.jpg` is the owner's reference picture, which stays off the
+  public site. Every piece (sand, light, rays, plants, fish) is painted once on its own small canvas and then only moved with
+  transforms. Keep it that way: the first version repainted one full-window canvas per frame and ran at 18 fps in the owner's
+  Firefox (they reported it as "laggy and slow"); now 60. Numbers in `docs/notes/performance-rules.md`. Set
+  `projectsTankVideo` to a file name in `public/media/` and a looping video takes its place, with only the rays and glass over it.
 - **Tiles** are made and moved by one frame task, never by React. About 3 columns show on a laptop, 1.4 on a phone; 40 px are
   kept free under the last row for the hint bubble (`HINT_ROOM`).
 - **Flights** (`fly.ts`): opening and closing both resize a separate `.tile.fly` frame each frame (550 / 680 ms), never scale
@@ -373,12 +375,13 @@ source, the Firefox recording.
 - **Cursor:** an item that goes inert lets go of the frame at once (`alive` in `cursorTarget.ts`).
 - **Page changes:** `PageTransition` compares path as well as key. Every hand-typed address has the router key `"default"`, so
   going from one to another used to change the URL but not the page.
-- Checked at 1440 × 900, 1024 × 768, 768 × 1024 and 375 × 812, and in calm mode. Not checked: real Firefox and Safari, and
-  a real touch screen.
+- Checked at 1440 × 900, 1024 × 768, 768 × 1024 and 375 × 812, in calm mode, and timed in a real Firefox window (WebGL off and
+  on). Not checked: frame rates in real Chrome and Safari, and a real touch screen.
 
 ## Gotchas found along the way
 - The Browser pane runs at 2–3 fps while hidden. Anything that eases per frame (tiles growing back after a drag, the
-  spotlight) looks stuck in a screenshot: wait longer, and time drawing in a synchronous loop instead.
+  spotlight) looks stuck in a screenshot, so wait longer. And don't judge speed there at all: its canvases are painted by the
+  GPU, the owner's Firefox paints them on the CPU. Time new work in a real Firefox window (recipe under "Known issues").
 - Testing in the browser: a console `import('/webfolio/src/…')` can load a *second copy* of a module when the app's copy
   carries a `?t=` from hot reload (check `performance.getEntriesByType('resource')`). A second `scroll.ts` then fights the
   real one. Drive the page through the DOM, or reload first. And the Home nudge (240 ms after scrolling stops between
