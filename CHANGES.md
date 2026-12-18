@@ -102,6 +102,13 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 - Fixed on the way: typing an address by hand, or going between two typed addresses, could change the URL but not the page;
   and the cursor's frame stayed on a tile after a project had opened over it.
 
+### Polish, round 1 (branch `build/polish`)
+- A project's close bubble now splits off the menu button like one soap bubble from another: it bulges, stretches a neck,
+  tears free and settles. It merges back in while the menu is open.
+- The site has a tab icon: a glossy sky-and-grass orb with a C (also for phone home screens).
+- The top bar fits the narrowest phones (320 px); it used to run off the left edge.
+- Looked into the tiny hitch on a visit's first click (about 0.06 s): the browser starting its sound engine, which can't be avoided.
+
 ### Cleanup
 - Removed two project images nothing used (`futuristic_spaceship_command_center`, `nokia_morph_green_concept`).
 
@@ -129,8 +136,7 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 3. ~~**Say hi:** port from the mockup, without the "synced…" readout and the "move cursor" hint~~ Built (Plan 9 above).
 4. ~~**Projects:** the sideways wall over an aquarium, and the project view~~ Built (Plan 10 above). Still open:
    - the real aquarium video (the tank is drawn in code until then);
-   - what the project view holds, and its real text;
-   - the close bubble budding off the menu button as one gooey blob, like the mockup (it appears under it for now).
+   - what the project view holds, and its real text.
 5. **HUD interaction:** make the HUD interactive (it is look-only now), and connect the v3 data source (later, per you,
    2026-12-17).
 6. ~~**Fonts:** swap the stand-ins for the real faces~~ Done and live: 02.10 by Fenotype (menu and HUD titles) and

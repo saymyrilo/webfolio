@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 // Resolved from this script's location, so the check works from any working directory.
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const BASE = '/webfolio/';
-const REQUIRED = ['media/windows_vista_desktop_480.webp', 'sounds/bubble-pop1.mp3'];
+const REQUIRED = ['media/windows_vista_desktop_480.webp', 'sounds/bubble-pop1.mp3', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'];
 
 const fail = (msgs) => {
   console.error('check:dist failed:\n' + msgs.map((m) => `  - ${m}`).join('\n'));
