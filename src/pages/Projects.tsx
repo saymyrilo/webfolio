@@ -1,60 +1,100 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
-import { mediaUrl, projectBySlug, projects, type Project } from '../content/projects';
+/**
+ * `/projects` is the wall of tiles in front of the aquarium; `/projects/<slug>` opens that project over it; an unknown slug
+ * goes back to the wall. One route, so the wall stays mounted and the picture can fly between its tile and the view.
+ * Opening and closing follow the route, so the browser's back button, the top bar and the close bubble all behave alike.
+ */
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { projectBySlug, projects, type Project } from '../content/projects';
+import { isCalm } from '../engine/calm';
+import { fly, type Rect } from '../projects/fly';
+import ProjectView, { type Phase } from '../projects/ProjectView';
+import Wall, { type WallHandle } from '../projects/Wall';
 
-function Tile({ p }: { p: Project }) {
-  return (
-    <li>
-      <Link
-        to={`/projects/${p.slug}`}
-        data-testid="project-tile"
-        data-cursor="click to open"
-        className="tile group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-sky2 bg-cover bg-center shadow-lg focus-visible:outline-3 focus-visible:outline-sky1"
-        style={{ backgroundImage: `url(${mediaUrl(p.image, 480)})` }}
-      >
-        <span className="glass absolute inset-x-3 bottom-3 rounded-2xl px-4 py-2 text-left">
-          <span className="font-display block text-lg font-semibold text-ink">{p.name}</span>
-          <span className="sr-only">, </span>
-          <span className="block text-sm text-ink/75">{p.tags}</span>
-        </span>
-      </Link>
-    </li>
-  );
-}
+const FADE_MS = 300; // the closing view fades while the picture flies
+const BANNER = 0.62; // the banner's share of the window's height (`.pv-hero`)
 
-function Grid() {
-  return (
-    <>
-      <h1 className="font-display mb-8 text-5xl font-bold text-ink">Projects</h1>
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <Tile key={p.slug} p={p} />
-        ))}
-      </ul>
-    </>
-  );
-}
+type View = { p: Project; phase: Phase; closedAt: number };
 
-function Detail({ p }: { p: Project }) {
-  return (
-    <article>
-      <Link to="/projects" data-cursor="back" className="glass font-display inline-block rounded-full px-4 py-1.5 font-semibold text-ink">
-        ← Back to projects
-      </Link>
-      <h1 className="font-display mt-6 text-5xl font-bold text-ink">{p.name}</h1>
-      <p className="mt-2 text-lg text-ink/75">{p.tags}</p>
-      <img src={mediaUrl(p.image)} alt="" className="mt-6 w-full rounded-3xl shadow-lg" />
-    </article>
-  );
-}
-
-/** `/projects` shows the grid; `/projects/:slug` the project; an unknown slug redirects to `/projects`. */
 export default function Projects() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const project = slug ? projectBySlug(slug) : undefined;
+  const [view, setView] = useState<View | null>(() => (project ? { p: project, phase: 'open', closedAt: 0 } : null));
+  const wall = useRef<WallHandle>(null);
+  const last = useRef(project);
+  const from = useRef<HTMLElement | null>(null); // the tile that was clicked
+  const byKey = useRef(false);
+  const closedAt = useRef(0);
+  const stopFlight = useRef<(() => void) | null>(null);
+
+  useLayoutEffect(() => {
+    const was = last.current;
+    last.current = project;
+    if (project === was) return;
+    stopFlight.current?.();
+    stopFlight.current = null;
+    if (project) {
+      const tile = from.current;
+      from.current = null;
+      if (!tile || isCalm()) return setView({ p: project, phase: 'open', closedAt: 0 });
+      setView({ p: project, phase: 'growing', closedAt: 0 });
+      stopFlight.current = fly({
+        p: project,
+        tile,
+        page: { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight },
+        dir: 'open',
+        done: () => setView({ p: project, phase: 'open', closedAt: 0 }),
+      });
+      return;
+    }
+    if (!was) return;
+    const tile = wall.current?.tileFor(projects.indexOf(was)) ?? null;
+    const down = closedAt.current;
+    closedAt.current = 0;
+    if (!tile || isCalm()) return setView(null);
+    setView({ p: was, phase: 'closing', closedAt: down });
+    const W = window.innerWidth;
+    const bannerH = window.innerHeight * BANNER;
+    // from the banner where it is, or from the top of the window if it was scrolled away
+    const page: Rect = { left: 0, top: bannerH - down > 60 ? -down : 0, width: W, height: bannerH };
+    stopFlight.current = fly({ p: was, tile, page, dir: 'close' });
+  }, [project]);
+
+  const closing = view?.phase === 'closing';
+  useEffect(() => {
+    if (!closing) return;
+    const id = setTimeout(() => setView(null), FADE_MS);
+    return () => clearTimeout(id);
+  }, [closing]);
+
+  // opened from the keyboard: closing puts focus back on that project's link
+  const covered = view !== null && !closing;
+  const coveredBy = useRef<Project | null>(null);
+  useEffect(() => {
+    if (covered) coveredBy.current = view.p;
+    else if (coveredBy.current) {
+      if (byKey.current) wall.current?.focus(projects.indexOf(coveredBy.current));
+      coveredBy.current = null;
+      byKey.current = false;
+    }
+  }, [covered, view]);
+
+  useEffect(() => () => stopFlight.current?.(), []);
+
   if (slug && !project) return <Navigate to="/projects" replace />;
   return (
-    <main className="min-h-screen bg-gradient-to-b from-sky3 to-white px-6 pt-24 pb-16">
-      <div className="mx-auto max-w-6xl">{project ? <Detail p={project} /> : <Grid />}</div>
+    <main>
+      <Wall
+        ref={wall}
+        covered={covered}
+        onOpen={(idx, tile, key) => {
+          from.current = tile;
+          byKey.current = key;
+          navigate(`/projects/${projects[idx].slug}`);
+        }}
+      />
+      {view && <ProjectView p={view.p} phase={view.phase} closedAt={view.closedAt} onClose={() => (closedAt.current = window.scrollY)} />}
     </main>
   );
 }

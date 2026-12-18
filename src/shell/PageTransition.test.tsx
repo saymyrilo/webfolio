@@ -57,7 +57,8 @@ beforeEach(() => {
   vi.stubGlobal('cancelAnimationFrame', () => {});
   // jsdom has no 2D context: any method is a no-op, gradients take colour stops.
   const grad = () => ({ addColorStop: () => {} });
-  const ctx = new Proxy({} as Record<string, unknown>, {
+  const createImageData = (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }); // the aquarium's light
+  const ctx = new Proxy({ createImageData } as Record<string, unknown>, {
     get: (o, k: string) => (k in o ? o[k] : (o[k] = k.startsWith('create') ? grad : () => {})),
     set: (o, k: string, v) => ((o[k] = v), true),
   });
@@ -206,4 +207,27 @@ it('unmounting mid-flood hides the overlay, clears covered, and updates nothing 
   expect(vi.mocked(paintFlood).mock.calls.length).toBe(painted);
   expect(getShell().covered).toBe(false);
   expect(err).not.toHaveBeenCalled();
+});
+
+it('an address typed by hand changes the page too (they all carry the same "default" key)', () => {
+  render(
+    <MemoryRouter
+      initialEntries={[
+        { pathname: '/projects/game-stats-api', key: 'default' },
+        { pathname: '/projects', key: 'default' },
+        { pathname: '/contact', key: 'default' },
+      ]}
+      initialIndex={0}
+    >
+      <Grab />
+      <AppRoutes />
+    </MemoryRouter>,
+  );
+  go(1);
+  expect(onProjects()).toBe(true);
+  go(1);
+  expect(canvas()?.style.display).toBe('block');
+  frame(1000);
+  frame(1403);
+  expect(onContact()).toBe(true);
 });

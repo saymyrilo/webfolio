@@ -1,14 +1,13 @@
 # Webfolio handoff
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
-Last updated **2026-12-17**: Plans 1–8 (through Pipeline), the real title fonts and the new contact details are merged
-into `main` and live; Plan 9 (Say hi) is built on `build/say-hi`, waiting for the owner's go to merge.
+Last updated **2026-12-18**: Plans 1–10 (through Projects), the real title fonts and the new contact details are merged into
+`main` and live. Every section of the site is built.
 
 **Current goal (owner, 2026-12-17): build everything first, to see how the whole site looks together.** Every section gets
 built from the v44 mockup now; placeholder copy (About's cards, project text, the soundtrack) and finer details are refined
-afterwards, once the owner has seen it all in one piece. So: keep going section by section (Say hi, then Projects; the
-project view's contents are still undecided, so it gets a placeholder layout), merge and push each one when the owner says
-so, and leave polish, HUD interaction + its data source and the Firefox recording for after.
+afterwards, once the owner has seen it all in one piece. The last section (Projects, with a placeholder project view) is
+live, so now comes the "after" list: polish and real copy, HUD interaction + its data source, the Firefox recording.
 
 ## The project
 - Personal portfolio for **Cirilo** (data engineering & cybersecurity). GitHub repo `webfolio`, to be hosted on GitHub Pages at `/webfolio/`.
@@ -30,13 +29,15 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
   - the Systems HUD on Home plus a performance pass;
   - Contact (links + the Aero soundtrack);
   - About (the ML graphic with six step anchors);
-  - Pipeline (the WMP-style five-button player).
+  - Pipeline (the WMP-style five-button player);
+  - Say hi (bubble words, the fish, the popping Contact me bubble);
+  - Projects (the wall of tiles over the aquarium, and the placeholder project view).
 
   Also on `main` (2026-12-17): the README, the real 02.10 and Bicrode fonts, and the contact details
   `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
   the `#` to force the WebGL-off title path, as in the owner's Firefox).
   **Fix later:** in the owner's Firefox (WebGL off) the bubbles still glitch and the HUD pauses ~2 s after loading; see
-  "Known issues (fix later)" below. Next: Projects (details in `CHANGES.md`).
+  "Known issues (fix later)" below. Next: the owner's look at the whole site, then polish (open points in `CHANGES.md`).
 
 ## Owner's details (already in the mockup)
 - Name **Cirilo** (hero shows `CIRILO`). Subtitle: `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`.
@@ -151,13 +152,12 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
 ## Next / open
 - Remaining plans, in order:
   - ~~**Say hi:** port without the readout or hint.~~ Built: "Plan 9 (Say hi)" below.
-  - **Projects:** grid agreed with the owner on 2026-10-30 (see `CHANGES.md` item 4: aquarium video behind, 3 × 4 tiles
-    wrapping sideways only, soft screen dots on tile pictures, v44 wall motion sideways); the project view's contents are
-    still to discuss. Mockup v2: `.superpowers/brainstorm/29142-1793394522/content/projects-grid-v2.html`.
+  - ~~**Projects:** the sideways grid agreed on 2026-10-30 plus the project view.~~ Built: "Plan 10 (Projects)" below. Still
+    open: the real aquarium video, what the project view holds, the close bubble's gooey split.
 
   Then: HUD interaction plus the v3 data source (owner, 2026-12-17: later; "v3" was never defined, the HUD shows sample
   data from `src/content/hud.ts`). Firefox recording also later.
-- The mockup (`scripts/preview.sh`, v44) is still the source for Projects; keep it.
+- The mockup (`scripts/preview.sh`, v44) is still the reference for polish (e.g. the close bubble's split); keep it.
 - Leftovers outside git that can be deleted by hand (commands in `CHANGES.md`):
   - old mockup sessions;
   - rounds v9–v43;
@@ -350,7 +350,37 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
 - **Screen readers:** sr-only h2 "Say hi" (`talk-title`) and the hello line; the canvas and the visible line are hidden.
   Checked at 1211 × 908, 1024 × 768, 768 × 1024 and 375 × 812.
 
+## Plan 10 (Projects) — decisions and carry-forwards
+- **Where:** `src/projects/` (`Wall.tsx`, `wallModel.ts`, `tank.ts`, `tile.ts`, `fly.ts`, `ProjectView.tsx`), the state
+  machine in `src/pages/Projects.tsx`, all copy in `src/content/projects.ts`, plan
+  `docs/superpowers/plans/2026-12-17-projects.md`.
+- **One route, `projects/:slug?`,** so the wall stays mounted under an open project. The page is a small state machine
+  (`growing` → `open` → `closing`) that follows the URL: a click, Back, Forward and a typed address all take the same path.
+  An unknown slug redirects to the wall. No page flood between the wall and a project (they count as one page).
+- **Tank:** drawn in code (`tank.ts`), because the mockup's `tank.jpg` is the owner's reference picture, which stays off the
+  public site. Every piece (sand, light, rays, plants, fish) is painted once on its own small canvas and then only moved with
+  transforms. Keep it that way: the first version repainted one full-window canvas per frame and ran at 18 fps in the owner's
+  Firefox (they reported it as "laggy and slow"); now 60. Numbers in `docs/notes/performance-rules.md`. Set
+  `projectsTankVideo` to a file name in `public/media/` and a looping video takes its place, with only the rays and glass over it.
+- **Tiles** are made and moved by one frame task, never by React. About 3 columns show on a laptop, 1.4 on a phone; 40 px are
+  kept free under the last row for the hint bubble (`HINT_ROOM`).
+- **Flights** (`fly.ts`): opening and closing both resize a separate `.tile.fly` frame each frame (550 / 680 ms), never scale
+  it, so the photo isn't squashed and the dots keep their size. Closing aims at the tile's live place.
+- **The project view scrolls the window** in normal flow over the fixed wall, so the site's own scrollbar works unchanged. The
+  wall is `inert` while covered and goes to sleep 700 ms later. Side panels: two columns from 1340 px, one from 820 px
+  (with a clear strip on the right for the close bubble), stacked below that.
+- **Top bar over photos:** the bar, the menu button and the close bubble get milkier glass while a project is open
+  (`:root:has(.pv:not(.closing))`), because their ink text vanished on dark banners.
+- **Cursor:** an item that goes inert lets go of the frame at once (`alive` in `cursorTarget.ts`).
+- **Page changes:** `PageTransition` compares path as well as key. Every hand-typed address has the router key `"default"`, so
+  going from one to another used to change the URL but not the page.
+- Checked at 1440 × 900, 1024 × 768, 768 × 1024 and 375 × 812, in calm mode, and timed in a real Firefox window (WebGL off and
+  on). Not checked: frame rates in real Chrome and Safari, and a real touch screen.
+
 ## Gotchas found along the way
+- The Browser pane runs at 2–3 fps while hidden. Anything that eases per frame (tiles growing back after a drag, the
+  spotlight) looks stuck in a screenshot, so wait longer. And don't judge speed there at all: its canvases are painted by the
+  GPU, the owner's Firefox paints them on the CPU. Time new work in a real Firefox window (recipe under "Known issues").
 - Testing in the browser: a console `import('/webfolio/src/…')` can load a *second copy* of a module when the app's copy
   carries a `?t=` from hot reload (check `performance.getEntriesByType('resource')`). A second `scroll.ts` then fights the
   real one. Drive the page through the DOM, or reload first. And the Home nudge (240 ms after scrolling stops between
@@ -375,6 +405,7 @@ so, and leave polish, HUD interaction + its data source and the Firefox recordin
 - Map fills are always "everything above a line" (`fillLine`), which is what lets the knob and the green move as one.
 
 ## Round log (newest first, one line each)
+- Plan 10 (build): Projects — the sideways wall over a drawn aquarium, tiles that grow into a placeholder project page and shrink back.
 - Plan 6 (build): Contact — Let's talk + link bars + résumé tip; soundtrack screen with visualizer and synth on the shared AudioContext. Projects grid decisions recorded.
 - 2026-10-30: Firefox follow-ups (bubbles no `contain`, HUD no live blur in Firefox, sharp CPU title, widgets idle once drawn, eased bubble bumps); unused images removed; `CHANGES.md` added; everything merged into local `main`. Firefox glitches marked fix-later.
 - Plan 5 (build): Systems HUD on Home — panels, glossy widgets, 6 s boot-up + idle motion, lazy chunk.

@@ -10,7 +10,7 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { useCalm } from '../engine/calm';
 import { addFrameTask } from '../engine/loop';
 import { lerp } from '../engine/math';
-import { boxable, forwardTarget, framePad, pickTarget, tagText } from './cursorTarget';
+import { alive, boxable, forwardTarget, framePad, pickTarget, tagText } from './cursorTarget';
 import { useShell } from './shellState';
 
 const FINE = '(hover: hover) and (pointer: fine)';
@@ -107,7 +107,12 @@ function CursorLayer() {
 
     const offTask = addFrameTask({
       read: () => {
-        framed = !off && boxable(target) && target.isConnected;
+        if (target && !alive(target)) {
+          // gone, or covered by a project view: let go now, not at the next mouse move
+          target = null;
+          tag.classList.remove('show');
+        }
+        framed = !off && boxable(target);
         rect = framed ? target!.getBoundingClientRect() : null;
       },
       write: (_t, dt) => {

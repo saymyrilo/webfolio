@@ -86,6 +86,22 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 - Left out as you asked: the "syncing / rows / lag" readout and the "move the cursor through it" hint.
 - Calm mode: the words are there at once and still, no fish; the cursor still parts them, without the bounce.
 
+### Plan 10: Projects (built from the v44 mockup and the grid agreed 2026-10-30, branch `build/projects`)
+- **The wall:** 12 glossy tiles in 3 rows that wrap sideways forever, in front of an aquarium. Scroll, drag or ←/→ to move;
+  it drifts toward the side the mouse is on, the tiles shrink while it moves fast, bob, and lean toward the cursor. Rest on
+  a tile for 1 s and a spotlight gathers around it. The hint bubble pops when clicked.
+- **The aquarium** is drawn in code for now (light rays, ripples of light, sand, plants, fish, bubbles). Its slot for a real
+  video is ready: put the file in `public/media/` and name it in `projectsTankVideo` (`src/content/projects.ts`).
+- **Soft screen dots** sit over each tile's picture only, and stay while it grows and on the project's banner.
+- **Opening a project:** the tile grows into the page, and closing (the bubble under the menu button, Escape, Back, or
+  "Back to projects") shrinks it into its tile again, wherever the tile is by then.
+- **The project page** follows `main-layout-fruitger-aero-marked.jpg`: a banner, small side panels (About, On this page, More
+  projects, Links, At a glance, Notes) and the story in the middle. **All its text is placeholder**, in
+  `src/content/projects.ts`.
+- Keyboard and screen readers get a plain list of the 12 projects; tabbing through it centres and rings each tile.
+- Fixed on the way: typing an address by hand, or going between two typed addresses, could change the URL but not the page;
+  and the cursor's frame stayed on a tile after a project had opened over it.
+
 ### Cleanup
 - Removed two project images nothing used (`futuristic_spaceship_command_center`, `nokia_morph_green_concept`).
 
@@ -111,13 +127,10 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 1. ~~**About:** ML/AI graphic with step anchors~~ Built (Plan 7 above).
 2. ~~**Pipeline:** the WMP-style play bar with five buttons~~ Built (Plan 8 above).
 3. ~~**Say hi:** port from the mockup, without the "synced…" readout and the "move cursor" hint~~ Built (Plan 9 above).
-4. **Projects** (grid agreed 2026-10-30, project view still to discuss; mockup
-   `.superpowers/brainstorm/29142-1793394522/content/projects-grid-v2.html`):
-   - background: looping video of a real aquarium, like a live feed (free stock clip for now, your own video later);
-   - 12 tiles in 3 rows × 4 columns in front of the tank, wrapping endlessly left/right only, v44 glossy tiles;
-   - soft 2000s screen dots over each tile's picture only, kept while the tile grows and in the project view;
-   - v44 wall motion sideways: glide, shrink when fast, bob, lean, drift toward the mouse, 1 s spotlight;
-   - project view laid out per `main-layout-fruitger-aero-marked.jpg`: what it holds is still open.
+4. ~~**Projects:** the sideways wall over an aquarium, and the project view~~ Built (Plan 10 above). Still open:
+   - the real aquarium video (the tank is drawn in code until then);
+   - what the project view holds, and its real text;
+   - the close bubble budding off the menu button as one gooey blob, like the mockup (it appears under it for now).
 5. **HUD interaction:** make the HUD interactive (it is look-only now), and connect the v3 data source (later, per you,
    2026-12-17).
 6. ~~**Fonts:** swap the stand-ins for the real faces~~ Done and live: 02.10 by Fenotype (menu and HUD titles) and

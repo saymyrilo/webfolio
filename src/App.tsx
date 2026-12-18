@@ -64,8 +64,7 @@ export function AppRoutes() {
       <Routes location={shown}>
         <Route element={<Shell />}>
           <Route index element={<Home />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:slug" element={<Projects />} />
+          <Route path="projects/:slug?" element={<Projects />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

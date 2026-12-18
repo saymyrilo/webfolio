@@ -136,3 +136,16 @@ it('only mouse pointers drive lock-on; touch or pen hides the cursor and stops f
   expect(spy).not.toHaveBeenCalled();
   expect(missed).toHaveBeenCalledTimes(1);
 });
+
+it('lets go of a target at once when it goes inert, without waiting for the mouse to move', () => {
+  stubPointer(true);
+  const { container } = render(<Cursor />);
+  const { link } = mountLink();
+  fireEvent.pointerMove(link, { clientX: 150, clientY: 110, pointerType: 'mouse' });
+  flush();
+  const tag = container.querySelector('.cur-tag') as HTMLElement;
+  expect(tag).toHaveClass('show');
+  link.setAttribute('inert', '');
+  flush();
+  expect(tag).not.toHaveClass('show');
+});

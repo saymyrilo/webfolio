@@ -204,3 +204,11 @@ describe('own ground (nav, menu button, scrollbar)', () => {
     expect(pickTarget(150, 144, document.body, tile, rectOf, at)).toBe(tile);
   });
 });
+
+it('lets go of an item that has gone inert (a tile under an open project)', () => {
+  const { rectOf, at } = setup('<div><a href="#" class="tile" data-cursor="click to open">x</a></div>');
+  const tile = document.querySelector('a') as HTMLElement;
+  expect(pickTarget(150, 110, document.body, tile, rectOf, at)).toBe(tile);
+  tile.parentElement!.setAttribute('inert', '');
+  expect(pickTarget(150, 110, document.body, tile, rectOf, at)).toBeNull();
+});

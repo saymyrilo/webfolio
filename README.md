@@ -155,6 +155,7 @@ Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/dep
 │   ├── home/
 │   │   ├── hero/        # bubbles, light leak, liquid chrome title (GPU + CPU)
 │   │   └── hud/         # Systems HUD: scene, panels, widgets, boot clock
+│   ├── projects/        # the wall, the drawn aquarium, the project view, the open/close flight
 │   ├── contact/         # soundtrack screen, synth, visualizer model, résumé tip
 │   ├── pages/           # Home, Projects, Contact
 │   ├── content/         # site details, projects, HUD sample data
@@ -205,8 +206,9 @@ The site was built in stages, each with a written plan and its own branch.
 | 7. About | [`2026-12-17-about.md`](docs/superpowers/plans/2026-12-17-about.md) | `src/home/about/`, `src/content/about.ts` |
 | 8. Pipeline | [`2026-12-17-pipeline.md`](docs/superpowers/plans/2026-12-17-pipeline.md) | `src/home/pipeline/`, `src/content/pipeline.ts` |
 | 9. Say hi | [`2026-12-17-say-hi.md`](docs/superpowers/plans/2026-12-17-say-hi.md) | `src/home/sayhi/`, `src/content/sayHi.ts` |
+| 10. Projects | [`2026-12-17-projects.md`](docs/superpowers/plans/2026-12-17-projects.md) | `src/projects/`, `src/pages/Projects.tsx`, `src/content/projects.ts` |
 
-Still to come: Projects, and an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
+Still to come: an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
 
 ## Development Conventions
 
