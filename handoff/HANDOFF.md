@@ -26,7 +26,7 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
 
 ## Owner's details (already in the mockup)
 - Name **Cirilo** (hero shows `CIRILO`). Subtitle: `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`.
-- Email `cperez60@uh.edu` · GitHub `https://github.com/saymyrilo` · LinkedIn `https://www.linkedin.com/in/ciriloperez`.
+- Email `saymyrilo@gmail.com` · GitHub `https://github.com/saymyrilo` · LinkedIn `https://www.linkedin.com/in/saymyrilo/`.
 - Résumé not uploaded yet: résumé links show a bubble "My résumé isn't uploaded yet. Check back soon!" (only on the Contact page now).
 - Project tiles and project-view text are still placeholders; "Live demo" is a placeholder link.
 

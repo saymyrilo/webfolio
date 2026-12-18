@@ -30,7 +30,7 @@ function Reveal({ text, delay = 0 }: { text: string; delay?: number }) {
 const LINKS = [
   { label: 'Email', handle: site.email, href: `mailto:${site.email}`, cursor: 'email', external: false },
   { label: 'GitHub', handle: '@saymyrilo', href: site.github, cursor: 'github', external: true },
-  { label: 'LinkedIn', handle: '/in/ciriloperez', href: site.linkedin, cursor: 'linkedin', external: true },
+  { label: 'LinkedIn', handle: '/in/saymyrilo', href: site.linkedin, cursor: 'linkedin', external: true },
 ] as const;
 
 export default function Contact() {
