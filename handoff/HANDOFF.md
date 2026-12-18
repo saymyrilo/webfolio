@@ -2,8 +2,8 @@
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
 Last updated **2026-12-18**: Plans 1–10 (through Projects), the real title fonts and the new contact details are merged into
-`main` and live. Every section of the site is built. Polish round 1 (the close bubble's split, a tab icon, the top bar at
-320 px) is done on `build/polish`, waiting for the owner's go to merge.
+`main` and live. Every section of the site is built, and polish round 1 (the close bubble's split, a tab icon, the top
+bar at 320 px) is live too. Waiting on the owner for the next round: an aquarium video, notes on each project, and what bugs them.
 
 **Current goal (owner, 2026-12-17): build everything first, to see how the whole site looks together.** Every section gets
 built from the v44 mockup now; placeholder copy (About's cards, project text, the soundtrack) and finer details are refined
