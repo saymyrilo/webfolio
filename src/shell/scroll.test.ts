@@ -1,6 +1,6 @@
 import { setCalm } from '../engine/calm';
 import { setShell } from './shellState';
-import { aboutStepStops, cancelGlide, glideTarget, glideTo, homeStops, contactStops, nextStop, nudgeTarget, startScroll } from './scroll';
+import { aboutStepStops, pipelineStageStops, cancelGlide, glideTarget, glideTo, homeStops, contactStops, nextStop, nudgeTarget, startScroll } from './scroll';
 
 const b = { hero: { top: 0, h: 800 }, hud: { top: 800, h: 800 }, about: { top: 1600, h: 1760 }, pipeline: { top: 3360, h: 3200 }, talk: { top: 6560, h: 1600 } };
 
@@ -40,6 +40,13 @@ describe('stops (pure)', () => {
     expect(aboutStepStops({ top: 1600, h: 800 }, 800)).toEqual([]);
   });
 
+  it('pipelineStageStops: Ingest, Transform, Store and Serve, a third of the hold apart; none while it does not pin', () => {
+    expect(pipelineStageStops(b.pipeline, 800)).toEqual([3360, 4160, 4960, 5760]);
+    expect(pipelineStageStops({ top: 3361, h: 3200 }, 800)).toEqual([3361, 4161, 4961, 5761]);
+    expect(pipelineStageStops({ top: 3360, h: 1000 }, 800)).toEqual([3360, 3427, 3493, 3560]); // whole px
+    expect(pipelineStageStops({ top: 3360, h: 800 }, 800)).toEqual([]);
+  });
+
   it('homeStops include the HUD top', () => {
     expect(homeStops(b, 800)).toContain(b.hud.top);
     expect(homeStops({ ...b, hud: { top: 900, h: 800 } }, 800)).toContain(900);
@@ -67,6 +74,14 @@ describe('stops (pure)', () => {
     expect(nudgeTarget(b, 3000, 800, -1)).toBe(2560);
     expect(nudgeTarget(b, 400, 800, 1)).toBe(800); // between the hero and the HUD
     expect(nudgeTarget(b, 2000, 800, 1)).toBeNull(); // inside About's hold
+  });
+
+  it('nudgeTarget settles on the closer pipeline stage, whichever way you were going', () => {
+    expect(nudgeTarget(b, 4500, 800, 1)).toBe(4160); // between Transform (4160) and Store (4960)
+    expect(nudgeTarget(b, 4700, 800, -1)).toBe(4960);
+    expect(nudgeTarget(b, 3500, 800, 1)).toBe(3360);
+    expect(nudgeTarget(b, 4163, 800, 1)).toBeNull(); // within 4 px counts as on the stage
+    expect(nudgeTarget(b, 5760, 800, 1)).toBeNull(); // at Serve, the hold's end
   });
 });
 

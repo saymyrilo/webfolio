@@ -2062,3 +2062,377 @@ html.cur-off .cur-tag {
     }
   }
 }
+
+/* Pipeline (v44 #pipeline): a 420vh section; a sticky sky (below the aurora ribbons) and a sticky one-window stage
+   (above them): stage text on the left third, the picture on the right two thirds, the player bar under both. */
+@layer components {
+  .pipeline-section {
+    height: 420vh;
+  }
+  .pipe-sky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    z-index: 0;
+    background: linear-gradient(180deg, var(--color-sky1) 0%, var(--color-sky2) 60%, var(--color-sky3) 100%);
+  }
+  .pipe-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .pipe-text {
+    grid-row: 1;
+    grid-column: 1;
+    padding: 16vh 3vw 0 6vw;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 60, 120, 0.45);
+    animation: pipeTextIn 0.3s ease-out both;
+  }
+  @keyframes pipeTextIn {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+    }
+  }
+  .pipe-text .num {
+    margin: 0;
+    font: 600 13px ui-monospace, Menlo, monospace;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .pipe-text .num span {
+    white-space: nowrap;
+  }
+  .pipe-text h3 {
+    margin: 2vh 0 3vh;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(38px, 4.8vw, 74px);
+    line-height: 1;
+  }
+  .pipe-text .desc {
+    margin: 0;
+    font-size: clamp(15px, 1.25vw, 19px);
+    line-height: 1.6;
+  }
+  .pipe-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 3vh 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* glass pills, without a live blur: the sky behind them is still */
+  .pipe-tools li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-shadow: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(210, 240, 255, 0.55));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 6px 18px rgba(0, 60, 120, 0.18),
+      inset 0 -8px 14px rgba(120, 200, 255, 0.25);
+  }
+  .pipe-view {
+    grid-row: 1;
+    grid-column: 2;
+    position: relative;
+    overflow: hidden;
+  }
+  .pipe-cv {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* the bar: brushed silver-white, like the WMP control strip */
+  .pipe-bar {
+    grid-row: 2;
+    grid-column: 1 / span 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0 6vw 5vh;
+    padding: 12px 22px 14px 14px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f4fa 42%, #dde3ef 100%);
+    border: 1px solid #b7c1d3;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgba(255, 255, 255, 0.7),
+      0 4px 14px rgba(20, 40, 80, 0.18);
+    color: var(--color-ink);
+  }
+  .pipe-transport {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .pipe-divider {
+    width: 2px;
+    height: 34px;
+    background: linear-gradient(90deg, rgba(150, 165, 190, 0.6) 50%, #fff 50%);
+    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+  }
+  .pipe-capsule {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 5px;
+  }
+  .pipe-capsule.a {
+    width: 88px;
+    height: 52px;
+  }
+  .pipe-capsule.b {
+    width: 112px;
+    height: 40px;
+  }
+  .pipe-capsule > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  /* white glossy buttons with a thin grey ring, raised out of the groove; bold icons */
+  .pipe-capsule .tb {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    color: #4e5d74;
+    border: 1.5px solid #98a6ba;
+    background: radial-gradient(circle at 50% 30%, #ffffff 0 42%, #f1f5fa 66%, #d7e0ec 100%);
+    box-shadow:
+      0 1px 2px rgba(40, 60, 90, 0.45),
+      inset 0 0 0 1.5px #fff,
+      inset 0 -3px 5px rgba(150, 170, 200, 0.35);
+    cursor: pointer;
+    transition:
+      box-shadow 0.2s,
+      transform 0.08s,
+      color 0.2s;
+  }
+  .pipe-capsule .tb svg {
+    width: 54%;
+    height: 54%;
+    fill: currentColor;
+    overflow: visible;
+  }
+  .pipe-capsule .tb svg path {
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .pipe-capsule .tb.lg {
+    width: 42px;
+    height: 42px;
+  }
+  .pipe-capsule .tb.md {
+    width: 30px;
+    height: 30px;
+  }
+  .pipe-capsule .tb:hover,
+  .pipe-capsule .tb:focus-visible {
+    color: #1e6fc4;
+    box-shadow:
+      0 0 7px rgba(110, 190, 255, 0.9),
+      0 1px 2px rgba(40, 60, 90, 0.45),
+      inset 0 0 0 1.5px #fff,
+      inset 0 -3px 5px rgba(150, 170, 200, 0.35);
+  }
+  .pipe-capsule .tb:focus-visible {
+    outline: 2px solid var(--color-sky1);
+    outline-offset: 2px;
+  }
+  .pipe-capsule .tb:active,
+  .pipe-capsule .tb.on {
+    transform: translateY(0.5px);
+    color: #1a5aa8;
+    background: radial-gradient(circle at 50% 35%, #f4f8fd 0 40%, #e2eaf4 70%, #c7d3e3 100%);
+    box-shadow:
+      0 0 1px rgba(40, 60, 90, 0.5),
+      inset 0 2px 4px rgba(60, 80, 110, 0.4),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  }
+
+  /* the track: the stage names over their points, then the rail; room either side so the end names sit centred */
+  .pipe-track {
+    flex: 1;
+    min-width: 0;
+    padding: 0 30px;
+  }
+  .pipe-points {
+    position: relative;
+    height: 32px;
+    margin: 0 0 3px;
+    padding: 0;
+    list-style: none;
+  }
+  .pipe-points li {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+  }
+  .pipe-points button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font: 700 13px var(--font-body);
+    color: var(--color-ink);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pipe-points .l {
+    line-height: 17px;
+    opacity: 0.45;
+    transition: opacity 0.3s;
+  }
+  .pipe-points button.on .l {
+    opacity: 1;
+  }
+  /* stage points: light grey dots; the current stage's turns dark grey */
+  .pipe-points .d {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #f4f6fa, #c4ccd8);
+    box-shadow: inset 0 0 0 1px #aab4c3;
+    transition:
+      background 0.3s,
+      box-shadow 0.3s,
+      transform 0.2s;
+  }
+  .pipe-points button:hover .d {
+    transform: scale(1.25);
+  }
+  .pipe-points button[aria-current] .d {
+    background: radial-gradient(circle at 40% 35%, #b3bcc8, #7f8a99);
+    box-shadow:
+      inset 0 0 0 1px #6f7a89,
+      0 0 0 2px rgba(255, 255, 255, 0.9);
+  }
+  .pipe-points button:focus-visible {
+    outline: 2px solid var(--color-sky1);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* the rail reaches 14 px past Ingest and Serve (RAIL_PAD) */
+  .pipe-rail {
+    position: relative;
+    height: 9px;
+    margin: 0 -14px;
+    border-radius: 6px;
+    border: 1px solid #a9b5c8;
+    background: linear-gradient(180deg, #e3e8f1, #ffffff);
+    box-shadow: inset 0 1px 2px rgba(60, 80, 110, 0.35);
+    touch-action: none;
+    cursor: pointer;
+  }
+  .pipe-rail:focus-visible {
+    outline: 2px solid var(--color-sky1);
+    outline-offset: 5px;
+  }
+  /* out of the flow: its px width (from the rail's last measured width) must never widen the bar */
+  .pipe-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #d2f7b4 0%, #7bd847 48%, #45b417 52%, #86e156 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .pipe-knob {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 28px;
+    height: 15px;
+    margin: -7.5px 0 0 -14px;
+    border-radius: 5px;
+    border: 1px solid #7f8c9a;
+    box-shadow: 0 1px 2px rgba(30, 50, 80, 0.4);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 55%),
+      linear-gradient(90deg, #3aa910 0, #6fd23c 4px, #e6ebf0 5.5px, #ffffff 50%, #e6ebf0 calc(100% - 5.5px), #6fd23c calc(100% - 4px), #3aa910 100%);
+    will-change: transform;
+  }
+  /* the knob lights up while you hold it */
+  .pipe-knob.grab {
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.95),
+      0 0 12px 4px rgba(120, 225, 80, 0.85),
+      0 1px 2px rgba(30, 50, 80, 0.4);
+  }
+
+  /* narrow: the text above the picture, and the bar's buttons above its rail */
+  @media (max-width: 819.98px) {
+    .pipe-pin {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .pipe-text {
+      grid-row: 1;
+      grid-column: 1;
+      padding: 88px 6vw 0;
+    }
+    .pipe-text .num {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+    .pipe-text h3 {
+      margin: 1.2vh 0 1.4vh;
+      font-size: clamp(30px, 9vw, 46px);
+    }
+    .pipe-text .desc {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .pipe-tools {
+      margin-top: 1.4vh;
+    }
+    .pipe-view {
+      grid-row: 2;
+      grid-column: 1;
+    }
+    .pipe-bar {
+      grid-row: 3;
+      grid-column: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      margin: 0 4vw 3vh;
+      padding: 10px 14px 14px;
+    }
+    .pipe-track {
+      flex-basis: 100%;
+      padding: 0 28px;
+    }
+  }
+}
