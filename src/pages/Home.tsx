@@ -2,6 +2,7 @@ import { Component, lazy, startTransition, Suspense, useEffect, useRef, useState
 import { layout } from '../engine/layout';
 import About from '../home/about/About';
 import Hero from '../home/hero/Hero';
+import Pipeline from '../home/pipeline/Pipeline';
 
 /** The HUD is its own chunk: fetched when the browser is idle after the first paint, mounted when near. */
 const loadHud = () => import('../home/hud/Hud');
@@ -115,7 +116,9 @@ export default function Home() {
       <Section id="about" bare className="about-section">
         <About />
       </Section>
-      <Placeholder id="pipeline" title="Pipeline" />
+      <Section id="pipeline" bare className="pipeline-section">
+        <Pipeline />
+      </Section>
       <Placeholder id="talk" title="Say hi" />
     </main>
   );

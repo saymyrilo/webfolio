@@ -31,12 +31,18 @@ export function aboutStepStops(about: SectionBox, vh: number): number[] {
   return hold > 0 ? ABOUT_STEPS.map((s) => Math.round(about.top + hold * s.at)) : [];
 }
 
+/** The pipeline's four stages as scroll positions, whole px: Ingest at its top, then a third of its hold apart. None while it doesn't pin. */
+export function pipelineStageStops(pipeline: SectionBox, vh: number): number[] {
+  const hold = Math.max(0, pipeline.h - vh);
+  return hold > 0 ? [0, 1, 2, 3].map((i) => Math.round(pipeline.top + (hold * i) / 3)) : [];
+}
+
 /** Home's keyboard stops: section tops (the HUD is one window: its top, no hold), About's steps, Say hi's hold end, and the pipeline's four stages. */
 export function homeStops(b: HomeBoxes, vh: number): number[] {
   const aT = b.about.top, aE = holdEnd(b.about, vh);
   const pT = b.pipeline.top, pE = holdEnd(b.pipeline, vh);
   const tT = b.talk.top, tE = holdEnd(b.talk, vh);
-  return uniqSorted([0, b.hud.top, aT, ...aboutStepStops(b.about, vh), aE, pT, pT + (pE - pT) / 3, pT + (2 * (pE - pT)) / 3, pE, tT, tE]);
+  return uniqSorted([0, b.hud.top, aT, ...aboutStepStops(b.about, vh), aE, pT, ...pipelineStageStops(b.pipeline, vh), pE, tT, tE]);
 }
 
 /** Contact's stops: the links at the top, then the music. A missing section (top 0) is no stop. */
@@ -51,11 +57,19 @@ export function nextStop(stops: number[], from: number, dir: 1 | -1): number | n
   return null;
 }
 
-/** Stopped in the gap between one section's hold end and the next section's top? Carry on the way you were going. */
+/**
+ * Stopped in the gap between one section's hold end and the next section's top? Carry on the way you were going.
+ * Stopped between two of the pipeline's stages? Settle on the closer one (v44).
+ */
 export function nudgeTarget(b: HomeBoxes, sy: number, vh: number, dir: 1 | -1): number | null {
   for (let i = 0; i < HOME_ORDER.length - 1; i++) {
     const end = holdEnd(b[HOME_ORDER[i]], vh), nextTop = b[HOME_ORDER[i + 1]].top;
     if (sy > end + GAP_EDGE && sy < nextTop - GAP_EDGE) return dir === 1 ? nextTop : end;
+  }
+  const stages = pipelineStageStops(b.pipeline, vh);
+  if (stages.length && sy > stages[0] && sy < stages[stages.length - 1]) {
+    const near = stages.reduce((a, y) => (Math.abs(y - sy) < Math.abs(a - sy) ? y : a));
+    if (Math.abs(near - sy) > AT_STOP) return near;
   }
   return null;
 }
