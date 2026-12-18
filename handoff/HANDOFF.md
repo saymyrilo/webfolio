@@ -51,11 +51,11 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
   light middle, faint horizontal ripples; no stripe), two small arrow buttons at the foot (each glides 0.6 × window height); no green fill. The `role="scrollbar"` is on
   an inner track div so the arrows stay announceable. Glows blue while held.
 - **Menu** (Plan 3): two white panes close from top and bottom; once shut, a full backing layer hides the seam line (and stays until
-  the panes part on close). Head reads "Menu"; plain rows Home, About, Pipeline, Say hi, Projects, Contact in Audiowide (stand-in for
-  Phenotype) with a green dot on the current one; preview beside the hovered item. **Page map**: one continuous grey track (same look as
+  the panes part on close). Head reads "Menu"; plain rows Home, About, Pipeline, Say hi, Projects, Contact in 02.10 by Fenotype
+  (the "Phenotype" face) with a green dot on the current one; preview beside the hovered item. **Page map**: one continuous grey track (same look as
   the scrollbar) split by hairlines into six regions, blue capsule YOU knob; **progress is the knob**, with the track
   filled green from the top down to it. On the left, a **marker per section**: a grey line the length of its region plus its name in
-  Racing Sans One (stand-in for Bicrode) — ink above you, blue for the current, grey below; the section after yours has a green line
+  Bicrode — ink above you, blue for the current, grey below; the section after yours has a green line
   and a "NEXT ›" tag; clicking a marker goes there like its row. Opening: the scrollbar
   (track + knob) flies into the map — also from a project page; the Projects grid (no scrollbar) draws the map in top-down and the knob slides down
   from the top with the green behind it (on the flight the green grows as the knob lands). Picking an
@@ -199,9 +199,13 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
 - New HUD section: Frutiger Aero take on the fui-dash HUD over a recreation of `pics/background2.jpg`; look first, then
   interactive. Data is SAMPLE data for now (it will link to a future "v3" data source later).
 - Contact "Let's talk": a little Aero soundtrack — no specific track yet; use a simple looping synth placeholder.
-- Fonts: Phenotype and Bicrode have no free legitimate copies, so free SIL OFL 1.1 stand-ins are self-hosted (Fontsource,
-  Latin only, pinned 5.3.0): Audiowide → `font-wide` (for "Phenotype": menu titles) and Racing Sans One → `font-heavy`
-  (for "Bicrode": map titles). Tailwind 4 only emits a theme variable once a `font-wide`/`font-heavy` utility is used.
+- Fonts (2026-12-17): the owner supplied the real faces, self-hosted from `src/assets/fonts/`: 02.10 by Fenotype →
+  `font-wide` (menu titles, HUD title, badge and big panel tabs) and Bicrode by Uncarving → `font-heavy` (map labels).
+  02.10 has no `:` `/` `_` `-`, so Audiowide stays in the `font-wide` stack to fill those in. 02.10 is about twice as
+  wide as Audiowide, so menu titles size by width on narrow screens, phones hide the menu's small row labels, the HUD
+  badge is 30px on one line and the phone HUD title shrinks with the screen. Licences: Bicrode's download says
+  "Personal Use Only"; 02.10's file is flagged restricted-embedding. Tailwind 4 only emits a theme variable once a
+  `font-wide`/`font-heavy` utility is used.
 - Plan 3 (quick fixes) done on local branch `build/quick-fixes`. Say hi port must leave out the readout and the "move the
   cursor" hint (mockup only). Next: Hero (centred liquid-metal title).
 - Suggested split: quick fixes (menu line/labels/one-piece map bar, Say hi readout, Projects nav click, project view →

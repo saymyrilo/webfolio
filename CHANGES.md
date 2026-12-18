@@ -17,9 +17,9 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
 ### Plan 3: quick fixes
 - Cursor follows what's really under the pointer (the Projects nav click).
 - Scrollbar in the style of `nav-bar.jpg` (blue capsule, grey track, arrow buttons).
-- Menu: no seam line, plain labels ("Menu", "Home", …), Audiowide titles (stand-in for Phenotype).
+- Menu: no seam line, plain labels ("Menu", "Home", …), titles in 02.10 by Fenotype (was the Audiowide stand-in).
 - Page map: one continuous bar, green progress up to the blue knob, clickable section markers with a NEXT tag,
-  Racing Sans One labels (stand-in for Bicrode); the scrollbar morphs into it, also from a project page.
+  Bicrode labels (was the Racing Sans One stand-in); the scrollbar morphs into it, also from a project page.
 
 ### Plan 4: the hero
 - Floating soap bubbles that dodge the cursor, bump, stick and pop with sound.
@@ -90,7 +90,9 @@ numbers) and `docs/superpowers/plans/` (one plan per stage).
    - v44 wall motion sideways: glide, shrink when fast, bob, lean, drift toward the mouse, 1 s spotlight;
    - project view laid out per `main-layout-fruitger-aero-marked.jpg`: what it holds is still open.
 5. **HUD interaction:** make the HUD interactive (it is look-only now), and connect the v3 data source.
-6. **Fonts:** swap the stand-ins for the real Phenotype and Bicrode if licensed copies are bought.
+6. ~~**Fonts:** swap the stand-ins for the real faces~~ Done on `build/fonts`: 02.10 by Fenotype (menu and HUD titles) and
+   Bicrode by Uncarving (page-map labels), self-hosted in `src/assets/fonts/`. Bicrode's download is marked
+   "Personal Use Only" and 02.10 is flagged restricted-embedding: buy web licences before treating them as cleared.
 7. **Deploy:** when you decide to publish, push and let the GitHub Pages workflow run (currently on hold by your request).
 
 ### Leftover files you can delete yourself
