@@ -33,3 +33,36 @@ export const projects: Project[] = RAW.map(([name, tags, image]) => ({ name, tag
 export function projectBySlug(s: string): Project | undefined {
   return projects.find((p) => p.slug === s);
 }
+
+/**
+ * The aquarium behind the grid: a looping clip in public/media (e.g. 'aquarium.mp4'), like a live feed. Until there is
+ * one (a free stock clip for now, your own video later), the tank is drawn in code.
+ */
+export const projectsTankVideo: string | null = null;
+
+/** The bubble at the bottom of the grid; it pops when clicked and comes back on the next visit. */
+export const projectsHint = 'Scroll or drag sideways. Click a project to open it!';
+
+/**
+ * PLACEHOLDER: every word of the project view, the same for each project until they have their own. Laid out like the
+ * "aerolog" reference (main-layout-fruitger-aero-marked.jpg): a banner, a centre column, side columns of small widgets.
+ */
+export const projectViewCopy = {
+  intro: 'Placeholder: one line on what this project is and why it exists.',
+  facts: [
+    ['Role', 'Placeholder'],
+    ['Year', 'Placeholder'],
+    ['Status', 'Placeholder'],
+  ] as const,
+  sections: [
+    { id: 'overview', title: 'Overview', body: 'Placeholder: what the project is, the problem it solves, and who it is for.', chart: false },
+    { id: 'how', title: 'How it works', body: 'Placeholder: the pipeline, the tools, and the interesting decisions.', chart: true },
+    { id: 'results', title: 'Results', body: "Placeholder: numbers, what you learned, what you'd do next.", chart: false },
+  ] as const,
+  glance: [
+    ['Rows a day', '—'],
+    ['Run time', '—'],
+    ['Tests', '—'],
+  ] as const,
+  notes: 'Placeholder: a short note, like a sticky on the side of the page.',
+};
