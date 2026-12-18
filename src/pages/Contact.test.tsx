@@ -25,12 +25,12 @@ it("opens with the eyebrow, Let's talk. and the placeholder line", () => {
 
 it('has the three link bars with their handles', () => {
   renderContact();
-  const email = screen.getByRole('link', { name: 'Email cperez60@uh.edu' });
-  expect(email).toHaveAttribute('href', 'mailto:cperez60@uh.edu');
+  const email = screen.getByRole('link', { name: 'Email saymyrilo@gmail.com' });
+  expect(email).toHaveAttribute('href', 'mailto:saymyrilo@gmail.com');
   expect(email).toHaveAttribute('data-cursor', 'email');
   for (const [name, href, cursor] of [
     ['GitHub @saymyrilo', site.github, 'github'],
-    ['LinkedIn /in/ciriloperez', site.linkedin, 'linkedin'],
+    ['LinkedIn /in/saymyrilo', site.linkedin, 'linkedin'],
   ]) {
     const a = screen.getByRole('link', { name });
     expect(a).toHaveAttribute('href', href);
