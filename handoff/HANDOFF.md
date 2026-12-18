@@ -1,8 +1,14 @@
 # Webfolio handoff
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
-Last updated **2026-12-17**: Plans 1–7 (through About), the real title fonts and the new contact details are merged into
-`main` and live; Plan 8 (Pipeline) is built on `build/pipeline`.
+Last updated **2026-12-17**: Plans 1–8 (through Pipeline), the real title fonts and the new contact details are merged
+into `main` and live; Plan 9 (Say hi) is in progress on `build/say-hi`.
+
+**Current goal (owner, 2026-12-17): build everything first, to see how the whole site looks together.** Every section gets
+built from the v44 mockup now; placeholder copy (About's cards, project text, the soundtrack) and finer details are refined
+afterwards, once the owner has seen it all in one piece. So: keep going section by section (Say hi, then Projects; the
+project view's contents are still undecided, so it gets a placeholder layout), merge and push each one when the owner says
+so, and leave polish, HUD interaction + its data source and the Firefox recording for after.
 
 ## The project
 - Personal portfolio for **Cirilo** (data engineering & cybersecurity). GitHub repo `webfolio`, to be hosted on GitHub Pages at `/webfolio/`.
@@ -23,11 +29,11 @@ Last updated **2026-12-17**: Plans 1–7 (through About), the real title fonts a
   - Hero (bubbles, sun + light leak, chrome liquid title, aurora ribbons);
   - the Systems HUD on Home plus a performance pass;
   - Contact (links + the Aero soundtrack);
-  - About (the ML graphic with six step anchors).
+  - About (the ML graphic with six step anchors);
+  - Pipeline (the WMP-style five-button player).
 
   Also on `main` (2026-12-17): the README, the real 02.10 and Bicrode fonts, and the contact details
-  `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. **Plan 8 (Pipeline)** is built on
-  `build/pipeline`, not yet merged. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
+  `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
   the `#` to force the WebGL-off title path, as in the owner's Firefox).
   **Fix later:** in the owner's Firefox (WebGL off) the bubbles still glitch and the HUD pauses ~2 s after loading; see
   "Known issues (fix later)" below. Next: Say hi, Projects (order and details in `CHANGES.md`).
