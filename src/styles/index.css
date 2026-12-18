@@ -235,6 +235,15 @@ html.cur-off .cur-tag {
     border-radius: 999px;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
   }
+  /* the narrowest phones: the capsule would run off the left edge */
+  @media (max-width: 374.98px) {
+    #topnav {
+      right: 88px;
+    }
+    #topnav a {
+      padding: 8px 9px;
+    }
+  }
   #topnav a:focus-visible {
     outline: 2px solid var(--color-sky1);
     outline-offset: 1px;
@@ -3047,7 +3056,7 @@ html.cur-off .cur-tag {
     }
   }
 
-  /* the close bubble, under the menu button; it wobbles as it comes to rest, and the button jolts */
+  /* the close bubble, under the menu button */
   .pv-close {
     position: fixed;
     top: 78px;
@@ -3057,7 +3066,20 @@ html.cur-off .cur-tag {
     height: 50px;
     padding: 0;
     cursor: pointer;
-    animation: settle 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  /* the split from the menu button, drawn as two merging blobs (CloseBubble); shown only while it plays */
+  .pv-goo {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 94;
+    display: none;
+    overflow: visible;
+    pointer-events: none;
+    stroke: var(--color-ink);
+  }
+  .pv-goo circle {
+    stroke: none;
   }
   /* milkier glass while a project is open: its photo can be dark, and these are written in ink */
   :root:has(.pv:not(.closing)) #topnav,
@@ -3084,31 +3106,6 @@ html.cur-off .cur-tag {
   }
   .pv-close.popping {
     animation: bubPop 0.16s ease-out forwards;
-  }
-  #menuBtn.jolt {
-    animation: jolt 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
-  }
-  @keyframes settle {
-    0% {
-      transform: scale(0.9, 1.12);
-    }
-    35% {
-      transform: scale(1.08, 0.93);
-    }
-    65% {
-      transform: scale(0.97, 1.03);
-    }
-  }
-  @keyframes jolt {
-    25% {
-      transform: scale(1.08, 0.92);
-    }
-    55% {
-      transform: scale(0.96, 1.05);
-    }
-    80% {
-      transform: scale(1.02, 0.98);
-    }
   }
   @keyframes bubPop {
     to {

@@ -207,6 +207,7 @@ The site was built in stages, each with a written plan and its own branch.
 | 8. Pipeline | [`2026-12-17-pipeline.md`](docs/superpowers/plans/2026-12-17-pipeline.md) | `src/home/pipeline/`, `src/content/pipeline.ts` |
 | 9. Say hi | [`2026-12-17-say-hi.md`](docs/superpowers/plans/2026-12-17-say-hi.md) | `src/home/sayhi/`, `src/content/sayHi.ts` |
 | 10. Projects | [`2026-12-17-projects.md`](docs/superpowers/plans/2026-12-17-projects.md) | `src/projects/`, `src/pages/Projects.tsx`, `src/content/projects.ts` |
+| 11. Polish, round 1 | [`2026-12-18-polish.md`](docs/superpowers/plans/2026-12-18-polish.md) | `src/projects/CloseBubble.tsx`, `public/favicon.svg` |
 
 Still to come: an interactive HUD with live data. See [`CHANGES.md`](CHANGES.md).
 

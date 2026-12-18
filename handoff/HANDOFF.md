@@ -2,7 +2,8 @@
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
 Last updated **2026-12-18**: Plans 1–10 (through Projects), the real title fonts and the new contact details are merged into
-`main` and live. Every section of the site is built.
+`main` and live. Every section of the site is built, and polish round 1 (the close bubble's split, a tab icon, the top
+bar at 320 px) is live too. Waiting on the owner for the next round: an aquarium video, notes on each project, and what bugs them.
 
 **Current goal (owner, 2026-12-17): build everything first, to see how the whole site looks together.** Every section gets
 built from the v44 mockup now; placeholder copy (About's cards, project text, the soundtrack) and finer details are refined
@@ -153,11 +154,11 @@ live, so now comes the "after" list: polish and real copy, HUD interaction + its
 - Remaining plans, in order:
   - ~~**Say hi:** port without the readout or hint.~~ Built: "Plan 9 (Say hi)" below.
   - ~~**Projects:** the sideways grid agreed on 2026-10-30 plus the project view.~~ Built: "Plan 10 (Projects)" below. Still
-    open: the real aquarium video, what the project view holds, the close bubble's gooey split.
+    open: the real aquarium video and what the project view holds.
 
   Then: HUD interaction plus the v3 data source (owner, 2026-12-17: later; "v3" was never defined, the HUD shows sample
   data from `src/content/hud.ts`). Firefox recording also later.
-- The mockup (`scripts/preview.sh`, v44) is still the reference for polish (e.g. the close bubble's split); keep it.
+- The mockup (`scripts/preview.sh`, v44) is still the reference for polish; keep it.
 - Leftovers outside git that can be deleted by hand (commands in `CHANGES.md`):
   - old mockup sessions;
   - rounds v9–v43;
@@ -371,6 +372,9 @@ live, so now comes the "after" list: polish and real copy, HUD interaction + its
   (with a clear strip on the right for the close bubble), stacked below that.
 - **Top bar over photos:** the bar, the menu button and the close bubble get milkier glass while a project is open
   (`:root:has(.pv:not(.closing))`), because their ink text vanished on dark banners.
+- **Close bubble** (`CloseBubble.tsx`, `bud.ts`): v44's `gooRun`, two blobs under an SVG goo filter (`#pvGoo`) that plays for
+  720 ms and is then swapped for the real button. One position (0 inside the menu button, 1 out) moves either way, so the menu can
+  open or close at any moment. The blob fills out sooner than in v44 so the neck shows.
 - **Cursor:** an item that goes inert lets go of the frame at once (`alive` in `cursorTarget.ts`).
 - **Page changes:** `PageTransition` compares path as well as key. Every hand-typed address has the router key `"default"`, so
   going from one to another used to change the URL but not the page.
@@ -385,7 +389,7 @@ live, so now comes the "after" list: polish and real copy, HUD interaction + its
   carries a `?t=` from hot reload (check `performance.getEntriesByType('resource')`). A second `scroll.ts` then fights the
   real one. Drive the page through the DOM, or reload first. And the Home nudge (240 ms after scrolling stops between
   sections) moves a test's `scrollTo`; turn calm on (M) to hold a position.
-- SVG ids `gooA`/`gooB` belong to the player-button filters; the close-bubble split uses `blobA`/`blobB` + `blobGoo`.
+- SVG ids `gooA`/`gooB` belong to the player-button filters in the mockup; its close-bubble split uses `blobA`/`blobB` + `blobGoo` (the site: `#pvGoo`).
 - `.cta` and `.wall-hint` are centred with `translateX(-50%)`; their pop animation (`ctaPop`) keeps that transform.
 - `sm.cols` (smoke grid) is a number; letter spans for the name fade-in are `sm.spans`.
 - Hidden pages measure 0 high; canvases sized while hidden are re-sized on first visit (`relayout`).

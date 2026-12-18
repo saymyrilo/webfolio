@@ -5,20 +5,17 @@
  *
  * It sits in the page's flow over the fixed wall, so the window scrolls it and the site's scrollbar and keys just work.
  * `phase`: 'growing' while the clicked tile's frame fills the window (the view waits behind it with a full-height banner),
- * 'open', then 'closing' while it fades and the picture flies back. The close bubble pops, and so does Escape.
+ * 'open' (with its close bubble), then 'closing' while it fades and the picture flies back.
  */
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { mediaUrl, projects, projectViewCopy as copy, type Project } from '../content/projects';
 import { site } from '../content/site';
-import { isCalm } from '../engine/calm';
 import { glideTo } from '../shell/scroll';
-import { popBubble } from '../shell/popBubble';
-import { getShell } from '../shell/shellState';
+import CloseBubble from './CloseBubble';
 
 export type Phase = 'growing' | 'open' | 'closing';
 
-const POP_MS = 120; // the bubble pops this long before the view closes
 const UNDER_BAR = 90; // a section jumped to stops this far down, clear of the top bar
 
 function Widget({ title, children }: { title: string; children: ReactNode }) {
@@ -58,9 +55,7 @@ type Props = {
 export default function ProjectView({ p, phase, closedAt, onClose }: Props) {
   const navigate = useNavigate();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const i = projects.indexOf(p);
   const prev = projects[(i + projects.length - 1) % projects.length];
   const next = projects[(i + 1) % projects.length];
@@ -70,45 +65,6 @@ export default function ProjectView({ p, phase, closedAt, onClose }: Props) {
   useEffect(() => {
     if (open) titleRef.current?.focus({ preventScroll: true });
   }, [open, p]);
-
-  // the menu button gives a little jolt as the close bubble appears under it
-  useEffect(() => {
-    const btn = document.getElementById('menuBtn');
-    if (!open || !btn || isCalm()) return;
-    btn.classList.add('jolt');
-    const id = setTimeout(() => btn.classList.remove('jolt'), 520);
-    return () => {
-      clearTimeout(id);
-      btn.classList.remove('jolt');
-    };
-  }, [open]);
-
-  const close = () => {
-    const btn = closeRef.current;
-    if (!btn || btn.classList.contains('popping')) return;
-    popBubble(btn);
-    timer.current = setTimeout(
-      () => {
-        onClose();
-        navigate('/projects');
-      },
-      isCalm() ? 0 : POP_MS,
-    );
-  };
-  const closeLatest = useRef(close);
-  useEffect(() => {
-    closeLatest.current = close;
-  });
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      const s = getShell();
-      if (e.key === 'Escape' && !e.defaultPrevented && !s.menuOpen && !s.covered) closeLatest.current();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   const jump = (id: string) => {
     const el = bodyRef.current?.querySelector(`[data-part="${id}"]`);
@@ -206,10 +162,12 @@ export default function ProjectView({ p, phase, closedAt, onClose }: Props) {
         </div>
       </article>
       {open && (
-        <button key={p.slug} ref={closeRef} type="button" className="pv-close" data-bubbly="" data-cursor="close" aria-label="Close project" onClick={close}>
-          <i aria-hidden="true" />
-          <i aria-hidden="true" />
-        </button>
+        <CloseBubble
+          onClose={() => {
+            onClose();
+            navigate('/projects');
+          }}
+        />
       )}
     </>
   );
