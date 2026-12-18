@@ -1,7 +1,8 @@
 # Webfolio handoff
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
-Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
+Last updated **2026-12-17**: Plans 1–6, the real title fonts and the new contact details are merged into `main` and live;
+Plan 7 (About) is built on `build/about`.
 
 ## The project
 - Personal portfolio for **Cirilo** (data engineering & cybersecurity). GitHub repo `webfolio`, to be hosted on GitHub Pages at `/webfolio/`.
@@ -9,20 +10,26 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
 - **Theme (permanent):** Frutiger Aero / Neo-Aero, with modern motion from the inspiration sites in `refs/website_refs.md`
   (screenshots: `refs/pics/web-inspo/`; theme photos: `refs/pics/frutiger-aero/`, `refs/pics/neo-aero/`). Bhuvan S Prasad's site is the main
   motion reference (menu, cursor frames, page map); unbelievablycrap.com for the project grid.
-- **Fonts:** Fredoka (name/headings) + Nunito (body).
+- **Fonts:** Fredoka (name/headings) + Nunito (body); 02.10 by Fenotype (menu and HUD titles) and Bicrode (page-map labels),
+  see "Next batch" below.
 - Performance rules for the real build: `docs/notes/performance-rules.md`.
-- **Status (2026-10-30):** mockup finished (round 44); the real build has Plans 1–5 merged into local `main`, with no other
-  branches. The plans are in `docs/superpowers/plans/`:
+- **Status (2026-12-17):** mockup finished (round 44). The real build lives at **https://saymyrilo.github.io/webfolio/**
+  (repo `github.com/saymyrilo/webfolio`); every push to `main` deploys through `.github/workflows/deploy.yml`. Pushing is
+  allowed now; commits are authored by the owner only, with no co-author trailers. Merged into `main`, one plan each in
+  `docs/superpowers/plans/`:
   - foundation;
   - shell & navigation;
   - quick fixes;
   - Hero (bubbles, sun + light leak, chrome liquid title, aurora ribbons);
-  - the Systems HUD on Home plus a performance pass.
+  - the Systems HUD on Home plus a performance pass;
+  - Contact (links + the Aero soundtrack).
 
-  Nothing is pushed to GitHub (owner's rule). Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add
-  `?nogl` before the `#` to force the WebGL-off title path, as in the owner's Firefox).
+  Also on `main` (2026-12-17): the README, the real 02.10 and Bicrode fonts, and the contact details
+  `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. **Plan 7 (About)** is built on
+  `build/about`, not yet merged. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
+  the `#` to force the WebGL-off title path, as in the owner's Firefox).
   **Fix later:** in the owner's Firefox (WebGL off) the bubbles still glitch and the HUD pauses ~2 s after loading; see
-  "Known issues (fix later)" below. Next: About, Pipeline, Say hi, Projects, Contact (order and details in `CHANGES.md`).
+  "Known issues (fix later)" below. Next: Pipeline, Say hi, Projects (order and details in `CHANGES.md`).
 
 ## Owner's details (already in the mockup)
 - Name **Cirilo** (hero shows `CIRILO`). Subtitle: `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`.
@@ -102,6 +109,12 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
   embedding grid → one column per token → self-attention arcs → feed-forward net (layer 01–12/12) → autoregressive: for each of
   5 cards a bead runs out, 3 candidates with odds show, the card writes itself (Data pipelines, Cloud warehouses, Security
   monitoring, Dashboards, Automation — placeholder copy in `ACARDS`). Plays backwards when scrolling up.
+  **Real build (Plan 7, `docs/superpowers/plans/2026-12-17-about.md`, branch `build/about`):** `src/home/about/` —
+  `About.tsx` pins a one-window stage (`.about-pin`, sticky) in the 640vh `#about`; `drawAbout.ts` paints a frame for the pin
+  progress; `aboutModel.ts` holds the timeline and the six **step anchors** (Prompt 0.12, Tokens 0.235, Embedding 0.37,
+  Self-attention 0.51, Feed-forward 0.675, Answers 1). The anchors are ↓/↑ keyboard stops (`aboutStepStops` in
+  `src/shell/scroll.ts`) and a clickable step list down the left (a row of numbers along the bottom below 820 px). Copy in
+  `src/content/about.ts`; the card lines are still placeholder copy for the owner to replace.
 - (old About text removed) **Pipeline** (pinned; Ingest/Transform/Store/Serve; WMP-style player with bold icons; green rail reaching past
   Ingest and Serve; camera springs ~5% on stage change), **Say hi** (bubble letters; circular gap round the cursor (r 50 × window scale) with a soft,
   flowing spring; the crossing fish pushes the same way at its own size; readout), **Contact me** bubble that pops (with sound) before the page transition.
@@ -130,15 +143,15 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
 
 ## Next / open
 - Remaining plans, in order:
-  - **About:** ML graphic with step anchors, per `new-refs/ml-graphic`.
   - **Pipeline:** 5-button play bar, per `new-refs/pics/play-buttons.jpg`.
   - **Say hi:** port without the readout or hint.
   - **Projects:** grid agreed with the owner on 2026-10-30 (see `CHANGES.md` item 4: aquarium video behind, 3 × 4 tiles
     wrapping sideways only, soft screen dots on tile pictures, v44 wall motion sideways); the project view's contents are
     still to discuss. Mockup v2: `.superpowers/brainstorm/29142-1793394522/content/projects-grid-v2.html`.
 
-  Then: HUD interaction plus the v3 data source; the real fonts if bought; deploy when the owner says so.
-- The mockup (`scripts/preview.sh`, v44) is still the source for About, Pipeline, Say hi and Projects; keep it.
+  Then: HUD interaction plus the v3 data source (owner, 2026-12-17: later; "v3" was never defined, the HUD shows sample
+  data from `src/content/hud.ts`). Firefox recording also later.
+- The mockup (`scripts/preview.sh`, v44) is still the source for Pipeline, Say hi and Projects; keep it.
 - Leftovers outside git that can be deleted by hand (commands in `CHANGES.md`):
   - old mockup sessions;
   - rounds v9–v43;
@@ -267,6 +280,24 @@ Last updated **2026-10-30**: Plans 1–5 are built and merged into local `main`.
   without the live blur, the scene's ribbons and rings stay still, and each widget is its own layer (`will-change`). Chrome and
   Safari keep the real glass and the drifting scene. Measure Firefox with WebDriver BiDi (`--remote-debugging-port`, a temp
   profile with `webgl.disabled`); numbers in `docs/notes/performance-rules.md`.
+
+## Plan 7 (About) — decisions and carry-forwards
+- **Step anchors** (owner's "ML/AI graphic with step anchors"): each of the six steps is a keyboard stop and an entry in the
+  step list (`nav[aria-label="About steps"]`, `aria-current="step"` on the one you are in). A mouse click on an entry blurs it
+  so ↓/↑ keep walking the steps. The list's state is written only when the step changes.
+- **Timeline, adjusted from v44** so no step fades before the one before it has finished: typing 0–0.11, tokens 0.13–0.25,
+  embedding 0.24–0.40, self-attention 0.38–0.55, feed-forward 0.54–0.71, answers 0.70–1 (0.06 a card). The prompt box is
+  there from the start (v44 faded it in over the first 3%), so you arrive at a box with a blinking caret.
+- **Calm:** the canvas shows the end state of the step you are in (`calmProgress`), so it changes in whole steps; no caret blink.
+- **Drawing:** one frame task, only while `#about` is in view and the page isn't covered, and only when the progress moved
+  (before the question is accepted, also on each caret blink). ~0.2–0.4 ms script per draw at 1024 × 768, DPR 1.5.
+  No canvas context → the step list and the sr-only text still work.
+- **Layers:** `.about-pin` is z 2, above the aurora ribbons (z 1); the section's gradient stays below them.
+- **Narrow (< 820 px):** diagram centred, candidates hidden, cards centred, the eyebrow at 86 px under the top bar and the
+  prompt box at ≥ 118 px; long card lines wrap onto a second row rather than being squeezed.
+- **Screen readers:** sr-only h2 "About", the question and the five answers as a list; the canvas is `aria-hidden`.
+- **Checking it in the browser pane:** when the pane is hidden, frames arrive late, so the step list can look one step behind
+  in a screenshot (its 0.3 s colour fade shows mid-change). Read `aria-current` after a frame instead.
 
 ## Gotchas found along the way
 - SVG ids `gooA`/`gooB` belong to the player-button filters; the close-bubble split uses `blobA`/`blobB` + `blobGoo`.
