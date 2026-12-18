@@ -1,15 +1,13 @@
 # Webfolio handoff
 
 Read this first in a new chat, then `CHANGES.md` (root) for the short list of what is done and still to do.
-Last updated **2026-12-18**: Plans 1–9 (through Say hi), the real title fonts and the new contact details are merged into
-`main` and live; Plan 10 (Projects) is built on `build/projects`, waiting for the owner's go to merge. With it, every
-section of the site is built.
+Last updated **2026-12-18**: Plans 1–10 (through Projects), the real title fonts and the new contact details are merged into
+`main` and live. Every section of the site is built.
 
 **Current goal (owner, 2026-12-17): build everything first, to see how the whole site looks together.** Every section gets
 built from the v44 mockup now; placeholder copy (About's cards, project text, the soundtrack) and finer details are refined
 afterwards, once the owner has seen it all in one piece. The last section (Projects, with a placeholder project view) is
-built; merge and push it when the owner says so. Then the "after" list: polish and real copy, HUD interaction + its data
-source, the Firefox recording.
+live, so now comes the "after" list: polish and real copy, HUD interaction + its data source, the Firefox recording.
 
 ## The project
 - Personal portfolio for **Cirilo** (data engineering & cybersecurity). GitHub repo `webfolio`, to be hosted on GitHub Pages at `/webfolio/`.
@@ -32,7 +30,8 @@ source, the Firefox recording.
   - Contact (links + the Aero soundtrack);
   - About (the ML graphic with six step anchors);
   - Pipeline (the WMP-style five-button player);
-  - Say hi (bubble words, the fish, the popping Contact me bubble).
+  - Say hi (bubble words, the fish, the popping Contact me bubble);
+  - Projects (the wall of tiles over the aquarium, and the placeholder project view).
 
   Also on `main` (2026-12-17): the README, the real 02.10 and Bicrode fonts, and the contact details
   `saymyrilo@gmail.com` · `github.com/saymyrilo` · `linkedin.com/in/saymyrilo/`. Running it: `npm run dev` → http://localhost:5173/webfolio/ (dev only: add `?nogl` before
