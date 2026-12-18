@@ -55,7 +55,7 @@ it('/contact has the email, GitHub and LinkedIn links and the résumé notice', 
   fireEvent.click(screen.getByRole('button', { name: /résumé/i }));
   expect(screen.getByRole('link', { name: /cperez60@uh\.edu/ })).toHaveAttribute('href', 'mailto:cperez60@uh.edu');
   const gh = screen.getByRole('link', { name: /github/i });
-  expect(gh).toHaveAttribute('href', 'https://github.com/spideysnp');
+  expect(gh).toHaveAttribute('href', 'https://github.com/saymyrilo');
   expect(gh).toHaveAttribute('rel', 'noopener noreferrer');
   expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/ciriloperez');
   expect(screen.getByRole('status')).toHaveTextContent("My résumé isn't uploaded yet. Check back soon!");

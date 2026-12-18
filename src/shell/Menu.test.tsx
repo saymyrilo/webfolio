@@ -116,7 +116,7 @@ it('footer: email, GitHub and LinkedIn, no résumé', () => {
   renderAt('/');
   const p = panel();
   expect(p.querySelector('a[href="mailto:cperez60@uh.edu"]')).toHaveTextContent('cperez60@uh.edu');
-  expect(p.querySelector('a[href="https://github.com/spideysnp"]')).toHaveTextContent('GitHub ↗');
+  expect(p.querySelector('a[href="https://github.com/saymyrilo"]')).toHaveTextContent('GitHub ↗');
   expect(p.querySelector('a[href="https://www.linkedin.com/in/ciriloperez"]')).toHaveTextContent('LinkedIn ↗');
   expect(p).not.toHaveTextContent(/résumé/i);
   expect(p.querySelectorAll('.mseg[data-boxable]')).toHaveLength(7);

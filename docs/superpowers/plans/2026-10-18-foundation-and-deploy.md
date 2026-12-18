@@ -12,10 +12,10 @@
 
 ## Global Constraints
 
-- Site is served from `https://spideysnp.github.io/webfolio/`: Vite `base: '/webfolio/'`; every asset URL is built from `import.meta.env.BASE_URL`, never a hard-coded `/files/...` path like the mockup used.
+- Site is served from `https://saymyrilo.github.io/webfolio/`: Vite `base: '/webfolio/'`; every asset URL is built from `import.meta.env.BASE_URL`, never a hard-coded `/files/...` path like the mockup used.
 - Theme is permanent Frutiger Aero / Neo-Aero. Colour tokens, verbatim from the mockup `:root`: ink `#0b3f6b`, sky1 `#2a8fe6`, sky2 `#7cc7ff`, sky3 `#e3f5ff`, lime `#8fe04a`, aqua `#5fd8ff`.
 - Fonts: Fredoka (display, weights 400/500/600/700) and Nunito (body, 500/700), self-hosted through Fontsource, `font-display: swap`.
-- Owner details, verbatim: name `CIRILO`; subtitle `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`; email `cperez60@uh.edu`; GitHub `https://github.com/spideysnp`; LinkedIn `https://www.linkedin.com/in/ciriloperez`; résumé notice `My résumé isn't uploaded yet. Check back soon!`.
+- Owner details, verbatim: name `CIRILO`; subtitle `DATA ENGINEERING & CYBERSECURITY · BUILDING INTELLIGENCE FOR THE PHYSICAL WORLD`; email `cperez60@uh.edu`; GitHub `https://github.com/saymyrilo`; LinkedIn `https://www.linkedin.com/in/ciriloperez`; résumé notice `My résumé isn't uploaded yet. Check back soon!`.
 - Canvas resolution is capped at 1.5× (`Math.min(1.5, devicePixelRatio || 1)`), re-read on resize.
 - Every sound effect plays at its own gain of 0.15; the page's master volume is never touched.
 - Reduced motion: honour `prefers-reduced-motion: reduce`; the `M` key toggles a preview of it (class `calm` on `<html>`).
@@ -243,7 +243,7 @@ expect(mediaUrl('windows_vista_desktop', 480)).toBe('/webfolio/media/windows_vis
 
 **Interfaces:**
 - Consumes: `npm test`, `npm run build` (Task 1).
-- Produces: a `deploy` workflow; the site at `https://spideysnp.github.io/webfolio/`.
+- Produces: a `deploy` workflow; the site at `https://saymyrilo.github.io/webfolio/`.
 
 - [ ] **Step 1: Write the failing check** — `scripts/check-dist.mjs` exits 1 with a message unless: `dist/index.html` exists; every `src`/`href` in it that points at a local file starts with `/webfolio/`; `dist/media/windows_vista_desktop_480.webp` and `dist/sounds/bubble-pop1.mp3` exist.
 

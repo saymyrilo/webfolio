@@ -1,6 +1,6 @@
 # webfolio
 
-[![Deploy](https://github.com/spideysnp/webfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/spideysnp/webfolio/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/saymyrilo/webfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/saymyrilo/webfolio/actions/workflows/deploy.yml)
 [![React](https://img.shields.io/badge/react-19-1f2933?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/vite-8-1f2933?logo=vite&logoColor=white)](https://vite.dev/)
 [![TypeScript](https://img.shields.io/badge/typescript-6.0-1f2933?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -8,7 +8,7 @@
 [![Tests](https://img.shields.io/badge/tests-vitest-1f2933?logo=vitest&logoColor=white)](#testing)
 [![Commits](https://img.shields.io/badge/commits-conventional-1f2933?logo=git&logoColor=white)](https://www.conventionalcommits.org/)
 
-Cirilo's portfolio site for data engineering and cybersecurity work, in a Frutiger Aero theme: soap bubbles you can pop, a polished chrome title that moves like liquid under the cursor, a Systems HUD that boots up on scroll, and a Contact page with a little Aero soundtrack. Built with React, TypeScript and Tailwind CSS, and served from GitHub Pages at **https://spideysnp.github.io/webfolio/**.
+Cirilo's portfolio site for data engineering and cybersecurity work, in a Frutiger Aero theme: soap bubbles you can pop, a polished chrome title that moves like liquid under the cursor, a Systems HUD that boots up on scroll, and a Contact page with a little Aero soundtrack. Built with React, TypeScript and Tailwind CSS, and served from GitHub Pages at **https://saymyrilo.github.io/webfolio/**.
 
 <p align="center">
   <img src="docs/screenshot.jpg" alt="The hero: the chrome CIRILO title over a grassy shore, with soap bubbles floating up" width="720">
@@ -53,7 +53,7 @@ Cirilo's portfolio site for data engineering and cybersecurity work, in a Frutig
 ## Installation
 
 ```bash
-git clone https://github.com/spideysnp/webfolio.git
+git clone https://github.com/saymyrilo/webfolio.git
 cd webfolio
 
 npm install
